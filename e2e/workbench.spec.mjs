@@ -122,3 +122,26 @@ test('Quick find retains input focus and opens a named desk entry', async ({
   await expect(page).toHaveURL(/#desk$/);
   await expect(page.locator('#inspector')).toContainText('Planlyyy');
 });
+
+test('Physical keys and shortcut settings respect text editing and navigation', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const keyboard = page.getByRole('group', { name: 'Keyboard shortcuts' });
+  await keyboard.getByRole('link', { name: 'About' }).click();
+  await expect(page).toHaveURL(/#about$/);
+  await page.keyboard.press('p');
+  await expect(page).toHaveURL(/#work$/);
+  await page.keyboard.press('c');
+  await expect(page).toHaveURL(/#contact$/);
+  await page.keyboard.press('Control+k');
+  const input = page.getByPlaceholder('Find a project, skill or page…');
+  await input.pressSequentially('parc');
+  await expect(input).toHaveValue('parc');
+  await page.getByRole('checkbox', { name: 'Shortcuts' }).uncheck();
+  await page.keyboard.press('Escape');
+  await page.reload();
+  await expect(page.locator('#contact')).toBeAttached();
+  await page.keyboard.press('p');
+  await expect(page).toHaveURL(/#contact$/);
+});

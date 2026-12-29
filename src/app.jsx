@@ -1,3 +1,4 @@
+import { KeyboardLinks, KeyGuide, useSetting } from './shortcuts';
 import DesktopWindow from './window';
 import DiskShelf from './drive';
 import { Desk, Desktop } from './desk';
@@ -79,6 +80,10 @@ function Blink({ logo = false, monitor = false, wink = false }) {
     >
       {monitor && (
         <>
+          <path
+            className="shades"
+            d="M0 2h34v3h-2v4h-2v3h-9V9h-2V5h-4v4h-2v3H4V9H2V5H0z"
+          />
           <path
             className="spectacles"
             fillRule="evenodd"
@@ -238,8 +243,9 @@ function Clock() {
     </div>
   );
 }
-function Hero({ onStart }) {
+function Hero({ onStart, keys, blocked }) {
   const [awake, wake] = useState(false);
+  const [shades, wear] = useState(false);
   const toggle = () => wake((v) => !v);
   useEffect(() => {
     const escape = (e) => {
@@ -277,7 +283,7 @@ function Hero({ onStart }) {
             View my work
           </a>
         </motion.div>
-        <div className="machine">
+        <div className="machine" data-shades={shades || undefined}>
           <img
             width="1254"
             height="1254"
@@ -310,6 +316,17 @@ function Hero({ onStart }) {
             aria-label="Open shortcuts"
             tabIndex={-1}
           ></button>
+          <KeyboardLinks enabled={keys} blocked={blocked} />
+          <button
+            className="smile-sticker"
+            aria-pressed={shades}
+            aria-label="Toggle pixel sunglasses"
+            title="Try on sunglasses"
+            onClick={() => {
+              wake(false);
+              wear((v) => !v);
+            }}
+          />
         </div>
         <div className="places">
           <button className="handwrite" onClick={toggle} aria-expanded={awake}>
@@ -534,7 +551,7 @@ function rankItem(value, query) {
   if (!terms.every((term) => text.includes(term))) return 0;
   return text.startsWith(terms[0]) ? 1 : 0.65;
 }
-function Finder({ choose, go, close }) {
+function Finder({ choose, go, close, keys, toggleKeys }) {
   const [query, setQuery] = useState('');
   return (
     <DesktopWindow finder title="Yashraj’s desktop">
@@ -640,15 +657,16 @@ function Finder({ choose, go, close }) {
             </Command.Item>
           </Command.Group>
         </Command.List>
-        <div className="finder-foot">
-          <span>
-            <Keyboard /> Use arrow keys to browse
-          </span>
-          <span>
-            <CornerDownLeft /> Open
-          </span>
-        </div>
       </Command>
+      <KeyGuide enabled={keys} toggle={toggleKeys} />
+      <div className="finder-foot">
+        <span>
+          <Keyboard /> Use arrow keys to browse
+        </span>
+        <span>
+          <CornerDownLeft /> Open
+        </span>
+      </div>
     </DesktopWindow>
   );
 }
@@ -658,6 +676,7 @@ function Portfolio() {
   const [pane, change] = useState(sharedProject);
   const [selection, select] = useState(null);
   const [activeDesk, setDesk] = useState(0);
+  const [keys, toggleKeys] = useSetting('workbench.shortcutKeys', true);
   const previousFocus = useRef(null),
     to = useRef(null);
   const show = (value) => {
@@ -724,7 +743,7 @@ function Portfolio() {
           Skip to projects
         </a>
         <main>
-          <Hero onStart={start} />
+          <Hero onStart={start} keys={keys} blocked={!!pane} />
           <Work
             blocked={!!pane}
             openProject={show}
@@ -759,6 +778,8 @@ function Portfolio() {
             <Dialog.Overlay className="backdrop" />
             {pane === 'finder' ? (
               <Finder
+                keys={keys}
+                toggleKeys={toggleKeys}
                 choose={show}
                 go={(id, index) => {
                   to.current = id;
