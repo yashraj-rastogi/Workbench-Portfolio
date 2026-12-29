@@ -1,3 +1,4 @@
+import Lamp from './lamp';
 import { KeyboardLinks, KeyGuide, useSetting } from './shortcuts';
 import DesktopWindow from './window';
 import DiskShelf from './drive';
@@ -145,6 +146,7 @@ function Header() {
         </a>
       </nav>
       <div className="right">
+        <Lamp />
         <a className="resume" href={contact.cv} {...external}>
           <FileText />
           Résumé

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 441 441">
+  <!-- Outline of the original cream desktop, including the two leads. -->
+  <g fill="none" stroke="white" stroke-linecap="round">
+    <path d="M82 266C16 274 -5 306 48 315" stroke-width="11"/>
+    <path d="M385 266C426 270 442 293 404 301S373 313 394 321Q411 329 394 353" stroke-width="4"/>
+    <path d="M44 316C57 299 61 291 77 307" stroke-width="4"/>
+  </g>
+  <path fill="white" d="M75 255L87 40Q88 24 103 21L220 5Q230 4 247 5L390 12Q411 14 411 38L407 248Q407 263 396 273L340 327Q336 333 325 332L310 331 184 319 95 313 91 276Q74 274 75 255Z"/>
+  <path fill="white" d="M9 389L10 374L55 307Q58 302 67 303L309 328Q318 329 318 343L292 421Q290 431 280 431L15 398Q8 397 9 389Z"/>
+  <path fill="white" d="M318 402L320 390L349 350Q354 345 363 346L395 350Q403 351 400 365L378 417Q375 426 367 426L325 419Q317 418 318 402Z"/>
+</svg>

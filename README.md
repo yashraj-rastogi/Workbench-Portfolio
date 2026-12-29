@@ -31,6 +31,7 @@ For browser tests, install Chromium once with `npx playwright install chromium`,
 | --- | --- |
 | `src/profile.jsx` | Contact details, highlights, skill examples, case study copy and project links |
 | `src/app.jsx` | Introduction, bio, animated desktop, search, navigation and footer |
+| `src/lamp.jsx` | Theme switch and persisted night mode |
 | `src/shortcuts.jsx` | Keyboard navigation, key guide and browser preferences |
 | `src/drive.jsx` | Disk shelf, pointer input and Drive A insertion animation |
 | `src/desk.jsx` | CRT shortcuts, project views and the project inspector |
@@ -48,6 +49,7 @@ Before sharing a public version, review the displayed email address, availabilit
 
 ## Explore
 
+- Click the desk lamp in the header to switch between daylight and night mode. The browser remembers the setting.
 - Hover over the illustrated keyboard for P (Projects), A (About), R (Résumé) and C (Contact). Turn off single-key navigation in Quick Find. Try clicking the smile sticker on the case.
 - Click the computer to open the desktop. Choose Find or use Ctrl/⌘ + K. Try “Java”, “payments”, “AI” or “Planlyyy”. Use the arrow keys, Enter and Escape to navigate.
 - Drag a disk to Drive A or tap it to load a case study. Escape cancels the animation. Enter, reduced motion and the List layout open the project immediately.

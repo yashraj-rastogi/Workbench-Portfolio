@@ -145,3 +145,52 @@ test('Physical keys and shortcut settings respect text editing and navigation', 
   await page.keyboard.press('p');
   await expect(page).toHaveURL(/#contact$/);
 });
+
+test('Desk lamp remembers the setting, and the sticker toggles pixel shades', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const lamp = page.getByRole('button', { name: 'Night mode' });
+  await lamp.click();
+  await expect(lamp).toHaveAttribute('aria-pressed', 'true');
+  await page.reload();
+  await expect(lamp).toHaveAttribute('aria-pressed', 'true');
+  const sticker = page.getByRole('button', { name: 'Toggle pixel sunglasses' });
+  await sticker.click();
+  await expect(page.locator('.screen .shades')).toBeVisible();
+  await page.getByRole('button', { name: 'Wake desktop' }).click();
+  await page.getByRole('link', { name: 'Desk', exact: true }).click();
+  await expect(page).toHaveURL(/#desk$/);
+  await page.getByRole('button', { name: 'MedEasy' }).click();
+  await page.getByRole('button', { name: 'Tapes' }).click();
+  await expect(page.locator('#inspector')).toContainText('MedEasy');
+  await page.locator('.switcher').getByText('List').click();
+  await expect(page.locator('#inspector')).toContainText('MedEasy');
+});
+
+test('Header and hero controls stay separate on phones, tablets and desktops', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Night mode' }).click();
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [
+    320, 375, 414, 760, 768, 820, 950, 1000, 1100, 1280, 1536,
+  ]) {
+    await page.setViewportSize({ width, height: 820 });
+    const fits = await page.evaluate(() => {
+      const rect = (selector) =>
+        document.querySelector(selector).getBoundingClientRect();
+      const nav = rect('.nav');
+      return (
+        document.documentElement.scrollWidth <= innerWidth &&
+        nav.right <= rect('.right').left &&
+        (!nav.width || nav.left >= rect('.brand').right) &&
+        rect('.brand').right <= rect('.right').left &&
+        rect('.hello .pill').right <= rect('.dock').left &&
+        rect('.headline h1 span:last-child').right <= innerWidth
+      );
+    });
+    expect(fits, 'Control bounds at ' + width + 'px').toBe(true);
+  }
+});

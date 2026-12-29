@@ -3493,3 +3493,197 @@ h2 span {
     display: none;
   }
 }
+
+.desk-lamp {
+  width: 41px;
+  height: 41px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: linear-gradient(#fff, #e7e6df);
+  border: 1px solid #c7c6be;
+  box-shadow:
+    0 2px #b4b3ac,
+    0 4px 6px #17171912;
+}
+.desk-lamp:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.desk-lamp svg {
+  width: 29px;
+  height: 29px;
+  margin-right: 2px;
+}
+.lamp-head {
+  transform-origin: 26px 12px;
+  transition: transform 0.28s ease;
+}
+.desk-lamp:hover .lamp-head {
+  transform: rotate(14deg);
+}
+.desk-lamp .rays {
+  opacity: 0;
+}
+.desk-lamp[aria-pressed='true'] {
+  background: #302d29;
+  box-shadow:
+    0 2px #6b5433,
+    0 2px 26px #ffbf5540;
+  border-color: #8b7044;
+  color: #ffcd7d;
+}
+.desk-lamp[aria-pressed='true'] .rays {
+  opacity: 1;
+}
+@media (min-width: 761px) and (max-width: 949px) {
+  .header .nav {
+    left: 37%;
+    gap: 18px;
+  }
+  .header .right {
+    gap: 13px;
+  }
+  .header .pill {
+    padding-inline: 1em;
+  }
+}
+@media (max-width: 410px) {
+  .header .right {
+    gap: 10px;
+  }
+  .desk-lamp {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* The lamp changes the surrounding paper and light. Physical objects keep their own finishes. */
+:root[data-night] {
+  --paper: #191b25;
+  --ink: #f7f2e7;
+  --line: #454652;
+  --blue: #92acff;
+  --muted: #c2c4d2;
+  color-scheme: dark;
+  scrollbar-color: #625f72 var(--paper);
+}
+[data-night] .hero {
+  background:
+    radial-gradient(ellipse at 75% 0%, #e2a45026, transparent 53%),
+    radial-gradient(ellipse at 48% 57%, #1f358858, transparent 43%),
+    var(--paper);
+}
+[data-night] .hero:before {
+  background-image: radial-gradient(circle, #cce0ff42 0.68px, transparent 1px);
+}
+[data-night] .header {
+  border-color: var(--line);
+}
+[data-night] .machine {
+  background: transparent;
+  filter: drop-shadow(0 13px 13px #090913c9);
+}
+[data-night] .machine img {
+  mask: url(assets/hardware-mask.svg) center/100% 100% no-repeat;
+  mix-blend-mode: normal;
+  filter: brightness(0.84) contrast(1.08) saturate(1.12);
+}
+[data-night] .machine .screen {
+  background: #213cfa25;
+  box-shadow: 0 0 28px #131fff7a;
+  filter: brightness(1.18);
+}
+[data-night] .machine .face {
+  filter: drop-shadow(0 0 7px #c2d9ff);
+}
+[data-night]
+  :is(
+    .brand-icon,
+    .blue,
+    .objects button[aria-pressed='true'] > strong,
+    .hardware a:is(:hover, :focus-visible, [data-down])
+  ) {
+  background: #2c4eef;
+  color: white;
+}
+[data-night] .ink,
+[data-night] .menu,
+[data-night] .skip {
+  color: #181922;
+  background: #f6f2e8;
+}
+[data-night] :is(.pill:hover, .menu:hover) {
+  background: #ffc774;
+  color: #201e1a;
+}
+[data-night]
+  :is(
+    .clock,
+    .scroll,
+    .shortcuts,
+    .availability,
+    .work-intro,
+    .project-summary,
+    .pin,
+    .history p,
+    .history > div span,
+    .title-row > span,
+    .bio-copy > p,
+    .bio-tabs [role='tab']:not([data-state='active']),
+    .List button > span
+  ) {
+  color: var(--muted);
+}
+[data-night] :is(.work, .lab, .nav.open) {
+  background: #222430;
+}
+[data-night] :is(.seg, .switcher) {
+  background: #16171e;
+  border-color: var(--line);
+}
+[data-night] :is(.seg, .switcher) button[aria-pressed='true'] {
+  background: #3e4257;
+  color: white;
+}
+[data-night] .List button {
+  border-color: var(--line);
+}
+[data-night] .toolshelf {
+  border-color: var(--line);
+}
+[data-night] .toolshelf span {
+  background: #34394c;
+}
+[data-night] #contact {
+  background: #18277a;
+}
+[data-night]
+  :is(
+    .disk,
+    .tape-art,
+    .sheetlet,
+    .key,
+    .polaroid,
+    .drawer,
+    .sandbox,
+    .window,
+    .desktop-menu,
+    .mail-row button:hover
+  ),
+[data-night] #inspector {
+  --ink: #171719;
+  --paper: #f8f8f5;
+  --line: #cececa;
+  --blue: #1b40fe;
+  color: var(--ink);
+  color-scheme: light;
+}
+[data-night] .key:hover,
+[data-night] .mail-row button:hover {
+  color: var(--blue);
+}
+[data-night] .drive[data-ready] {
+  outline-color: #ffcb72;
+}
