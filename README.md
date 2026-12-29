@@ -1,27 +1,27 @@
-# The Workbench · Yashraj Rastogi
+# Workbench Portfolio
 
-A portfolio built around the objects on a developer’s desk. The smiling computer opens a keyboard-accessible finder, the disks hold project case studies and the keyboard turns the technical stack into a physics playground.
+Yashraj Rastogi · Full-Stack & Applied AI Engineer · Lucknow, India
 
-## Preview the finished build
+A retro desktop portfolio built with React and esbuild. Wake the CRT for shortcuts, pick a floppy disk for an interactive case study or explore the desk as folders, cassettes or a compact list. The keyboard playground uses Matter.js to turn tools into draggable keys.
 
-The ready-to-serve website is in `dist/`. From the extracted directory, run the following with Python 3 and open [the preview](http://localhost:8080/).
+## Local development
 
-```sh
-python -m http.server 8080 --directory dist
-```
-
-Use an HTTP server so the browser can load JavaScript modules. There are no application credentials, paid APIs, background jobs or database connections to configure.
-
-## Edit and rebuild
-
-Use Node.js 22 or newer and npm. The dependency lockfile is included.
+Use Node.js 22 or newer and npm. Development happens directly on `main`.
 
 ```sh
 npm ci
-npm run build
+npm run dev
 ```
 
-After editing the source, build again. Run `npm run format` to format the editable code. To deploy on Vercel, select the Other preset, run `npm run build`, and set the output directory to `dist`. A static file host can also serve the contents of this directory directly. Keep the chunks, assets, fonts, licenses and résumé together.
+Open the local address printed in the terminal. Refresh after edits to see changes. The server compiles JavaScript on request. No API keys or database are required.
+
+## Checks and deployment
+
+```sh
+npm run check
+```
+
+This runs the component and content tests and builds the static site in `dist/`. Use `npm run format` to format the source. On Vercel, use the Other preset, build with `npm run build` and serve `dist`. A static host can serve the same directory.
 
 ## Personalize
 
@@ -29,6 +29,8 @@ After editing the source, build again. Run `npm run format` to format the editab
 | --- | --- |
 | `src/profile.jsx` | Contact details, highlights, skill examples, case study copy and project links |
 | `src/app.jsx` | Introduction, bio, animated desktop, disk view, search, navigation and footer |
+| `src/desk.jsx` | CRT shortcuts, project views and the project inspector |
+| `src/archive.jsx` and `src/archive.json` | Awards, credentials and software catalog |
 | `src/case.jsx` | Interactive project examples and the project window |
 | `src/sandbox.jsx` | Keyboard layout, drag behavior, gravity and collisions |
 | `public/style.css` | Colors, type, responsive layout, reduced motion and hardware details |
@@ -41,7 +43,7 @@ Before sharing a public version, review the displayed email address, availabilit
 
 ## Explore
 
-- Click the computer or use Ctrl/⌘ + K. Try “Java”, “payments”, “AI” or “Planlyyy”. Use the arrow keys, Enter and Escape to navigate.
+- Click the computer to open the desktop. Choose Find or use Ctrl/⌘ + K. Try “Java”, “payments”, “AI” or “Planlyyy”. Use the arrow keys, Enter and Escape to navigate.
 - Switch between the disk shelf and the text list. Each case has a direct URL, for example `#work/muneemji`, `#work/revguard`, `#work/crisis-os` or `#work/voiceguard`.
 - Try a stock reversal, replay a payment notification, change a room’s status or compare two generated waveform drawings. Each example keeps sample state locally while its window is open. No real orders, payments, emergency messages, recordings or model requests are generated.
 - In Playground, click, tap or keyboard-select a key for a real use case. Drag a key or use Shuffle, Drop, Pause and Reset to explore the physics. Motion only starts on interaction. The page respects the operating system’s reduced motion setting.

@@ -1,11 +1,14 @@
 {
-  "name": "yashraj-workbench",
+  "name": "workbench-portfolio",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "format": "prettier --single-quote --write src/*.jsx build.mjs public/index.html public/style.css"
+    "format": "prettier --single-quote --write src/*.jsx test/*.mjs build.mjs public/index.html public/style.css",
+    "dev": "node build.mjs --dev",
+    "test": "node --test",
+    "check": "npm test && npm run build"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "1.1.15",
