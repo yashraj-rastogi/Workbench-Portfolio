@@ -4111,3 +4111,106 @@ h2 span {
     transform: none;
   }
 }
+
+.utilities,
+.sound {
+  display: flex;
+  align-items: center;
+}
+.utilities {
+  gap: clamp(4px, 1.3vw, 26px);
+}
+.sound {
+  color: var(--muted, #494949);
+  gap: 7px;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 44px;
+  font: 560 0.94rem DM;
+  letter-spacing: -0.02em;
+}
+.sound:enabled:hover,
+.sound[aria-pressed='true'] {
+  color: var(--blue);
+}
+@media (max-width: 1050px) {
+  .sound span {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  .utilities {
+    gap: 0;
+  }
+  .shortcuts {
+    font-size: 0.84rem;
+  }
+}
+
+/* Keep navigation and drag handles stationary. Only their artwork moves. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and
+    (animation-range: entry 0% entry 100%) {
+    .hero {
+      view-timeline-name: --opening;
+    }
+    .headline {
+      animation: recede linear both;
+      animation-timeline: --opening;
+      animation-range: exit 0% exit 42%;
+    }
+    :is(.section-head, .bio-copy, .lab, .goodbye) h2,
+    .second .bar h3,
+    .awards h3 {
+      animation: uncover ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .disks .project:nth-child(2) {
+      --settle: 54%;
+    }
+    .disks .project:nth-child(3) {
+      --settle: 64%;
+    }
+    .disks .project:nth-child(4) {
+      --settle: 74%;
+    }
+    .disk-floor .disk {
+      animation: unpack cubic-bezier(0.25, 0.62, 0.34, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry var(--settle, 44%);
+    }
+    .disks .project:is(:hover, :focus-visible) .disk {
+      animation: none;
+    }
+  }
+}
+@keyframes recede {
+  to {
+    translate: 0 -3vh;
+    scale: 0.945;
+    opacity: 0.52;
+  }
+}
+@keyframes uncover {
+  from {
+    clip-path: inset(0 -5% 88%);
+    translate: 0 18%;
+  }
+  to {
+    clip-path: inset(-20% -5%);
+    translate: 0 0;
+  }
+}
+@keyframes unpack {
+  from {
+    translate: 0 12%;
+    rotate: -5deg;
+    scale: 0.94;
+  }
+  to {
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1;
+  }
+}

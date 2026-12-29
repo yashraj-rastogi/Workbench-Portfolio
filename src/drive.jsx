@@ -1,3 +1,4 @@
+import { driveClick } from './feedback';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { FolderOpen } from 'lucide-react';
@@ -168,6 +169,7 @@ export default function DiskShelf({ mode, openProject, blocked }) {
       return clear();
     if (reduced) {
       clear();
+      driveClick();
       openProject(g.p);
       return;
     }
@@ -175,7 +177,10 @@ export default function DiskShelf({ mode, openProject, blocked }) {
   }
   function click(e, p) {
     if (blocked || launch || held || (e.detail > 0 && suppress.current)) return;
-    if (!disks || reduced || e.detail === 0) return openProject(p);
+    if (!disks || reduced || e.detail === 0) {
+      if (disks) driveClick();
+      return openProject(p);
+    }
     const r = e.currentTarget
       .querySelector('.disk-shadow')
       .getBoundingClientRect();
@@ -235,6 +240,7 @@ export default function DiskShelf({ mode, openProject, blocked }) {
     );
     anim.onfinish = () => {
       clear();
+      driveClick();
       openProject(held);
     };
     return () => {

@@ -245,3 +245,55 @@ test('Flip the photo both ways and download the existing PDF on a phone', async 
   expect(download.suggestedFilename()).toBe('Yashraj-Rastogi-Resume.pdf');
   expect(await download.failure()).toBeNull();
 });
+
+test('Mechanical sounds require opt-in and stop when muted', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    window.pulses = 0;
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      window.pulses++;
+      return start.apply(this, args);
+    };
+  });
+  await page.goto('/');
+  const sound = page.getByRole('button', { name: 'Mechanical sounds' });
+  const count = () => page.evaluate(() => window.pulses);
+  await expect(sound).toHaveAttribute('aria-pressed', 'false');
+  await page.locator('.desk-lamp').click();
+  expect(await count()).toBe(0);
+  await sound.click();
+  await expect.poll(count).toBeGreaterThan(0);
+  const switches = await count();
+  await page.locator('.desk-lamp').click();
+  expect(await count()).toBeGreaterThan(switches);
+  const beforeDisk = await count();
+  await page.locator('.project').first().click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  expect(await count()).toBeGreaterThan(beforeDisk);
+  await page.keyboard.press('Escape');
+  await sound.click();
+  await expect(sound).toHaveAttribute('aria-pressed', 'false');
+  const muted = await count();
+  await page.locator('.desk-lamp').click();
+  expect(await count()).toEqual(muted);
+});
+
+test('Scroll scenes follow the viewport and honor reduced motion', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const headline = page.locator('.headline');
+  const heading = page.locator('.section-head h2');
+  await expect(heading).toHaveCSS('animation-name', 'uncover');
+  await expect(headline).toHaveCSS('opacity', '1');
+  await page.evaluate(() => window.scrollTo({ top: 160, behavior: 'instant' }));
+  await expect
+    .poll(() => headline.evaluate((el) => Number(getComputedStyle(el).opacity)))
+    .toBeLessThan(1);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(headline).toHaveCSS('opacity', '1');
+  await expect(heading).toHaveCSS('animation-name', 'none');
+  await expect(heading).toHaveCSS('clip-path', 'none');
+});

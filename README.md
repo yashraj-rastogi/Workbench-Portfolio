@@ -31,6 +31,9 @@ For browser tests, install Chromium once with `npx playwright install chromium`,
 | --- | --- |
 | `src/profile.jsx` | Contact details, highlights, skill examples, case study copy and project links |
 | `src/app.jsx` | Introduction, bio, animated desktop, search, navigation and footer |
+| `src/objects.jsx` | Profile photograph, reverse ID card and résumé printer |
+| `src/feedback.jsx` | Sound switch and mechanical Web Audio effects |
+| `src/trace.jsx` | Step-by-step explanations linked to each demo’s current state |
 | `src/lamp.jsx` | Theme switch and persisted night mode |
 | `src/shortcuts.jsx` | Keyboard navigation, key guide and browser preferences |
 | `src/drive.jsx` | Disk shelf, pointer input and Drive A insertion animation |
@@ -49,6 +52,8 @@ Before sharing a public version, review the displayed email address, availabilit
 
 ## Explore
 
+- Use the speaker beside Quick Find to enable mechanical sound effects for this visit. The page starts silent and generates the sounds locally after you opt in.
+- Scroll to reveal the section titles and disk labels. The transitions use native scroll timelines where supported. Reduced motion keeps the artwork still.
 - Click the desk lamp in the header to switch between daylight and night mode. The browser remembers the setting.
 - Hover over the illustrated keyboard for P (Projects), A (About), R (Résumé) and C (Contact). Turn off single-key navigation in Quick Find. Try clicking the smile sticker on the case.
 - Click the computer to open the desktop. Choose Find or use Ctrl/⌘ + K. Try “Java”, “payments”, “AI” or “Planlyyy”. Use the arrow keys, Enter and Escape to navigate.
@@ -56,6 +61,8 @@ Before sharing a public version, review the displayed email address, availabilit
 - Switch between the disk shelf and the text list. Each case has a direct URL, for example `#work/muneemji`, `#work/revguard`, `#work/crisis-os` or `#work/voiceguard`.
 - On desktop, drag a title bar or focus the move button and use arrow keys. Click that button or press Home there to center. Double-click the project title bar to expand or restore it.
 - Try a stock reversal, replay a payment notification, change a room’s status or compare two generated waveform drawings. Each example keeps sample state locally while its window is open. No real orders, payments, emergency messages, recordings or model requests are generated.
+- Open **Trace this example** inside a case study and follow the three steps. Leave it open while changing the sample to see how the result changes.
+- Flip the photo in About for the developer ID. Click the printer in Contact to download the one-page résumé.
 - In Playground, click, tap or keyboard-select a key for a real use case. Drag a key or use Shuffle, Drop, Pause and Reset to explore the physics. Motion only starts on interaction. The page respects the operating system’s reduced motion setting.
 
 ## Evidence and scope

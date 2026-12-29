@@ -11,6 +11,7 @@ export function ProfilePhoto() {
         className="portrait"
         aria-label="Flip profile card"
         aria-pressed={flipped}
+        aria-describedby={flipped ? 'developer-details' : undefined}
         onClick={() => flip(!flipped)}
       >
         <span className="portrait-turn">
@@ -31,7 +32,7 @@ export function ProfilePhoto() {
             <span className="card-strip">
               <Cpu /> Developer ID <b>YR.</b>
             </span>
-            <span className="id-body">
+            <span className="id-body" id="developer-details">
               <strong>Yashraj Rastogi</strong>
               <span>Full-Stack &amp; Applied AI Engineer</span>
               <span className="id-lines">

@@ -1,3 +1,4 @@
+import { SoundSwitch } from './feedback';
 import { ProfilePhoto, ResumePrinter } from './objects';
 import Lamp from './lamp';
 import { KeyboardLinks, KeyGuide, useSetting } from './shortcuts';
@@ -357,17 +358,20 @@ function Hero({ onStart, keys, blocked }) {
           <span className="roller" />
           Scroll to explore
         </a>
-        <button
-          className="shortcuts"
-          aria-label="Search and shortcuts"
-          onClick={onStart}
-        >
-          <Search size={16} /> Quick find{' '}
-          <span>
-            <kbd>{mac ? '⌘' : 'Ctrl'}</kbd>
-            <kbd>K</kbd>
-          </span>
-        </button>
+        <div className="utilities">
+          <SoundSwitch />
+          <button
+            className="shortcuts"
+            aria-label="Search and shortcuts"
+            onClick={onStart}
+          >
+            <Search size={16} /> Quick find{' '}
+            <span>
+              <kbd>{mac ? '⌘' : 'Ctrl'}</kbd>
+              <kbd>K</kbd>
+            </span>
+          </button>
+        </div>
       </div>
     </section>
   );
