@@ -1,3 +1,4 @@
+import Trace from './trace';
 import DesktopWindow from './window';
 import { useEffect, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
@@ -82,6 +83,25 @@ function Ledger() {
           </span>
         ))}
       </div>
+      <Trace
+        id="muneemji"
+        readings={[
+          log.length
+            ? (log.at(-1) < 0 ? 'Sold ' : 'Restored ') +
+              Math.abs(log.at(-1)) +
+              ' g'
+            : 'Opening stock · 3,000 g',
+          'Movements · ' +
+            log.length +
+            ' / Reversals · ' +
+            log.filter((x) => x > 0).length,
+          '3,000 g − ' +
+            (3000 - remaining) +
+            ' g = ' +
+            remaining.toLocaleString('en-IN') +
+            ' g',
+        ]}
+      />
     </>
   );
 }
@@ -121,6 +141,21 @@ function Payments() {
         <span>Settlements {replays ? 1 : 0}</span>
         <span>Outstanding ₹{replays ? 0 : 799}</span>
       </div>
+      <Trace
+        id="revguard"
+        readings={[
+          'INV-1039 · Deliveries ' + replays,
+          'Unique · ' +
+            (replays ? 1 : 0) +
+            ' / Duplicates · ' +
+            Math.max(0, replays - 1),
+          '₹' +
+            (replays ? 799 : 0) +
+            ' recovered · ₹' +
+            (replays ? 0 : 799) +
+            ' outstanding',
+        ]}
+      />
     </>
   );
 }
@@ -186,6 +221,21 @@ function Hotel() {
               : 'Awaiting ' + (3 - safe) + ' more replies.'}{' '}
         No alerts are sent.
       </p>
+      <Trace
+        id="crisis-os"
+        readings={[
+          'Room ' + room + ' · ' + floor[room],
+          safe +
+            ' safe · ' +
+            (rooms.length - safe - help.length) +
+            ' pending · ' +
+            'help requested ' +
+            help.length,
+          help.length
+            ? 'Follow up · ' + help.join(', ')
+            : 'No requests for help',
+        ]}
+      />
     </>
   );
 }
@@ -241,6 +291,14 @@ function Sound() {
         These are illustrations. A waveform alone cannot establish who or what
         produced a voice.
       </p>
+      <Trace
+        id="voiceguard"
+        readings={[
+          sample ? 'Sample B · repeating peaks' : 'Sample A · uneven peaks',
+          'Illustration only · no model request',
+          'No prediction for this drawing',
+        ]}
+      />
     </>
   );
 }

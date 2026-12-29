@@ -3687,3 +3687,102 @@ h2 span {
 [data-night] .drive[data-ready] {
   outline-color: #ffcb72;
 }
+
+/* Project data path */
+.trace {
+  margin-top: 18px;
+  border-top: 1px solid #dededb;
+}
+.trace summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 670;
+  color: var(--blue);
+  padding: 15px 0 2px;
+  font-size: 0.98rem;
+}
+.trace summary::-webkit-details-marker {
+  display: none;
+}
+.trace summary svg:last-child {
+  margin-left: auto;
+  transition: rotate 0.2s;
+}
+.trace[open] summary svg:last-child {
+  rotate: 180deg;
+}
+.trace-board {
+  margin-top: 15px;
+}
+.trace-board [role='tablist'] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+.trace-board [role='tab'] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-weight: 630;
+  font-size: 0.95rem;
+  padding: 10px 2px;
+  border-radius: 8px;
+  background: #f1f1ed;
+  border: 1px solid #ddd;
+}
+.trace-board [role='tab'][aria-selected='true'] {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+  box-shadow: 0 2px #0923a5;
+}
+.trace-arrow {
+  position: absolute;
+  left: calc(100% + 8px);
+  color: #777780;
+  pointer-events: none;
+}
+.trace-board [role='tabpanel'] {
+  animation: rise 0.2s;
+}
+.trace-reading {
+  padding: 12px 16px;
+  margin: 15px 0;
+  background: #181924;
+  color: #bcf4c1;
+  font: 540 0.85rem/1.6 Mono;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.trace-reading:before {
+  content: '› ';
+  color: #8ba1ff;
+}
+.trace-board strong {
+  font-size: 1.06rem;
+}
+.case .trace-board p:not(.small) {
+  font-size: 0.965rem;
+  margin-top: 5px;
+}
+@media (max-width: 660px) {
+  .trace-board [role='tablist'] {
+    gap: 8px;
+  }
+  .trace-board [role='tab'] {
+    flex-direction: column;
+    font-size: clamp(0.69rem, 2.8vw, 0.87rem);
+  }
+  .trace-arrow {
+    display: none;
+  }
+  .trace-reading {
+    font-size: 0.77rem;
+    padding: 10px;
+  }
+}

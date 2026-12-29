@@ -194,3 +194,36 @@ test('Header and hero controls stay separate on phones, tablets and desktops', a
     expect(fits, 'Control bounds at ' + width + 'px').toBe(true);
   }
 });
+
+test('Each walkthrough reflects the demo and the selected stage', async ({
+  page,
+}) => {
+  const dialog = page.getByRole('dialog');
+  const trace = dialog.locator('.trace');
+  const open = async (id) => {
+    await page.goto('/#work/' + id);
+    await trace.locator('summary').click();
+    await expect(trace.getByRole('tab')).toHaveCount(3);
+  };
+  await open('muneemji');
+  await dialog.getByRole('button', { name: 'Sell', exact: true }).click();
+  await trace.getByRole('tab', { name: 'Balance' }).click();
+  await expect(trace).toContainText('2,500 g');
+  await dialog.getByRole('button', { name: 'Undo' }).click();
+  await trace.getByRole('tab', { name: 'Ledger' }).click();
+  await expect(trace).toContainText('Movements · 2 / Reversals · 1');
+  await open('revguard');
+  await dialog.getByRole('button', { name: 'Record payment' }).click();
+  await dialog.getByRole('button', { name: 'Replay 10 times' }).click();
+  await trace.getByRole('tab', { name: 'Event ID' }).click();
+  await expect(trace).toContainText('Unique · 1 / Duplicates · 10');
+  await open('crisis-os');
+  await dialog.getByRole('button', { name: 'I need help' }).click();
+  await trace.getByRole('tab', { name: 'Manager' }).click();
+  await expect(trace).toContainText('Follow up · 204');
+  await open('voiceguard');
+  await dialog.getByRole('button', { name: 'Sample B' }).click();
+  await expect(trace).toContainText('Sample B · repeating peaks');
+  await trace.getByRole('tab', { name: 'Model' }).click();
+  await expect(trace).toContainText('no model request');
+});
