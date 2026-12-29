@@ -1,3 +1,4 @@
+import DiskShelf from './drive';
 import { Desk, Desktop } from './desk';
 import { Shelf, Catalog } from './archive';
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
@@ -352,59 +353,7 @@ function Hero({ onStart }) {
     </section>
   );
 }
-function Diskette({ p }) {
-  const [tilt, set] = useState({ rotateX: 0, rotateY: 0, y: 0 });
-  const reduced = useReducedMotion();
-  function move(e) {
-    if (e.pointerType !== 'mouse' || reduced) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    set({
-      rotateY: ((e.clientX - r.left) / r.width - 0.5) * 26,
-      rotateX: (0.5 - (e.clientY - r.top) / r.height) * 24,
-      y: -12,
-    });
-  }
-  return (
-    <div
-      className="disk-floor"
-      aria-hidden="true"
-      onPointerMove={move}
-      onPointerLeave={() => set({ rotateX: 0, rotateY: 0, y: 0 })}
-    >
-      <motion.div
-        className="disk-shadow"
-        animate={tilt}
-        transition={{ type: 'spring', stiffness: 195, damping: 20 }}
-      >
-        <div className="disk" style={{ '--case': p.color, '--label': p.label }}>
-          <div className="shutter-well">
-            <i />
-            <div className="steel">
-              <span />
-            </div>
-          </div>
-          <div className="emboss">HD</div>
-          <div className="ridges" />
-          <div className="disk-label">
-            <div className="label-band">
-              <p.icon />
-              <span>YR SOFTWARE</span>
-            </div>
-            <div className="ruled">
-              <strong>{p.name}</strong>
-              <i />
-            </div>
-          </div>
-          <div className="locks">
-            <i />
-            <i />
-          </div>
-        </div>
-      </motion.div>
-    </div>
-  );
-}
-function Work({ openProject, active, setActive }) {
+function Work({ openProject, active, setActive, blocked }) {
   const [mode, change] = useState('disks');
   return (
     <section className="work sheet" id="work">
@@ -430,38 +379,12 @@ function Work({ openProject, active, setActive }) {
             </button>
           </div>
         </div>
-        <p className="work-intro">
-          Open a project to try a demo, see the engineering decisions, and
-          inspect the code.
-        </p>
-        <div className={'projects ' + mode}>
-          {projects.map((p, i) => (
-            <button
-              key={p.id}
-              className="project"
-              aria-label={'Open ' + p.name + ' case study'}
-              onClick={() => openProject(p)}
-              aria-haspopup="dialog"
-            >
-              {mode === 'disks' ? (
-                <Diskette p={p} />
-              ) : (
-                <p.icon className="list-icon" />
-              )}
-              <span className="title-row">
-                <strong>{p.name}</strong>
-                <span>{p.type}</span>
-              </span>
-              {mode === 'list' && (
-                <span className="project-summary">{p.summary}</span>
-              )}
-              <span className="open-proj">
-                <FolderOpen />
-                <span>Open</span>
-              </span>
-            </button>
-          ))}
-        </div>
+        <DiskShelf
+          key={mode}
+          mode={mode}
+          openProject={openProject}
+          blocked={blocked}
+        />
         <Desk active={active} set={setActive} />
       </div>
     </section>
@@ -809,7 +732,12 @@ function Portfolio() {
         </a>
         <main>
           <Hero onStart={start} />
-          <Work openProject={show} active={activeDesk} setActive={setDesk} />
+          <Work
+            blocked={!!pane}
+            openProject={show}
+            active={activeDesk}
+            setActive={setDesk}
+          />
           <Bio />
           <section className="sheet lab" id="playground">
             <div className="frame">

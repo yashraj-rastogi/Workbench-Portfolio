@@ -23,12 +23,15 @@ npm run check
 
 This runs the component and content tests and builds the static site in `dist/`. Use `npm run format` to format the source. On Vercel, use the Other preset, build with `npm run build` and serve `dist`. A static host can serve the same directory.
 
+For browser tests, install Chromium once with `npx playwright install chromium`, then run `npm run test:e2e`. Set `CHROMIUM_PATH` to use an existing Chromium executable.
+
 ## Personalize
 
 | File | What to change |
 | --- | --- |
 | `src/profile.jsx` | Contact details, highlights, skill examples, case study copy and project links |
-| `src/app.jsx` | Introduction, bio, animated desktop, disk view, search, navigation and footer |
+| `src/app.jsx` | Introduction, bio, animated desktop, search, navigation and footer |
+| `src/drive.jsx` | Disk shelf, pointer input and Drive A insertion animation |
 | `src/desk.jsx` | CRT shortcuts, project views and the project inspector |
 | `src/archive.jsx` and `src/archive.json` | Awards, credentials and software catalog |
 | `src/case.jsx` | Interactive project examples and the project window |
@@ -44,6 +47,7 @@ Before sharing a public version, review the displayed email address, availabilit
 ## Explore
 
 - Click the computer to open the desktop. Choose Find or use Ctrl/⌘ + K. Try “Java”, “payments”, “AI” or “Planlyyy”. Use the arrow keys, Enter and Escape to navigate.
+- Drag a disk to Drive A or tap it to load a case study. Escape cancels the animation. Enter, reduced motion and the List layout open the project immediately.
 - Switch between the disk shelf and the text list. Each case has a direct URL, for example `#work/muneemji`, `#work/revguard`, `#work/crisis-os` or `#work/voiceguard`.
 - Try a stock reversal, replay a payment notification, change a room’s status or compare two generated waveform drawings. Each example keeps sample state locally while its window is open. No real orders, payments, emergency messages, recordings or model requests are generated.
 - In Playground, click, tap or keyboard-select a key for a real use case. Drag a key or use Shuffle, Drop, Pause and Reset to explore the physics. Motion only starts on interaction. The page respects the operating system’s reduced motion setting.

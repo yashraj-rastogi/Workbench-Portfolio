@@ -5,27 +5,29 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "format": "prettier --single-quote --write src/*.jsx test/*.mjs build.mjs public/index.html public/style.css",
+    "format": "prettier --single-quote --write src/*.jsx test/*.mjs e2e/*.mjs playwright.config.mjs build.mjs public/index.html public/style.css",
     "dev": "node build.mjs --dev",
     "test": "node --test",
-    "check": "npm test && npm run build"
+    "check": "npm test && npm run build",
+    "test:e2e": "npm run build && playwright test"
   },
   "dependencies": {
-    "@radix-ui/react-dialog": "1.1.15",
-    "@radix-ui/react-tabs": "1.1.13",
-    "@radix-ui/react-tooltip": "1.2.8",
-    "@fontsource/anton": "^5.2.0",
     "@fontsource-variable/caveat": "^5.2.0",
     "@fontsource-variable/dm-sans": "^5.2.0",
     "@fontsource-variable/geist-mono": "^5.2.0",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "lucide-react": "0.545.0",
+    "@fontsource/anton": "^5.2.0",
+    "@radix-ui/react-dialog": "1.1.15",
+    "@radix-ui/react-tabs": "1.1.13",
+    "@radix-ui/react-tooltip": "1.2.8",
     "cmdk": "1.1.1",
+    "lucide-react": "0.545.0",
     "matter-js": "0.20.0",
-    "motion": "12.23.26"
+    "motion": "12.23.26",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
   },
   "devDependencies": {
+    "@playwright/test": "1.60.0",
     "esbuild": "0.25.12",
     "prettier": "3.5.3"
   }
