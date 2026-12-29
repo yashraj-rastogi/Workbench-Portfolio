@@ -1,3 +1,4 @@
+import Showcase from './showcase';
 import Trace from './trace';
 import DesktopWindow from './window';
 import { useEffect, useRef, useState } from 'react';
@@ -412,9 +413,7 @@ export default function Case({ p, choose }) {
             <span key={t}>{t}</span>
           ))}
         </div>
-        {p.shot && (
-          <img alt={p.alt} src={p.shot} className="shot" loading="lazy" />
-        )}
+        <Showcase p={p} key={p.id} />
         <div className="next-disk">
           <span>Next project</span>
           <button className="pill ink" onClick={() => choose(next)}>

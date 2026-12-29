@@ -1,3 +1,5 @@
+import Console from './console';
+import { Terminal } from 'lucide-react';
 import { SoundSwitch } from './feedback';
 import { ProfilePhoto, ResumePrinter } from './objects';
 import Lamp from './lamp';
@@ -48,6 +50,7 @@ const links = [
   ['playground', 'Playground', Gamepad2],
   ['contact', 'Contact', Mail],
   ['desk', 'More from my desk', FolderOpen],
+  ['terminal', 'Terminal and GitHub activity', Terminal],
   ['awards', 'Trophy shelf and credentials', FolderOpen],
 ];
 const external = { target: '_blank', rel: 'noopener noreferrer' };
@@ -359,6 +362,14 @@ function Hero({ onStart, keys, blocked }) {
           Scroll to explore
         </a>
         <div className="utilities">
+          <a
+            href="#terminal"
+            className="terminal-link"
+            aria-label="Open terminal"
+            title="Open terminal"
+          >
+            <Terminal size={18} />
+          </a>
           <SoundSwitch />
           <button
             className="shortcuts"
@@ -409,6 +420,7 @@ function Work({ openProject, active, setActive, blocked }) {
           blocked={blocked}
         />
         <Desk active={active} set={setActive} />
+        <Console />
       </div>
     </section>
   );

@@ -1,0 +1,93 @@
+import { useState } from 'react';
+import { ArrowDown, Maximize2 } from 'lucide-react';
+const flows = {
+  muneemji: [
+    'Sale in grams',
+    'IndexedDB movement ledger',
+    'Updated stock balance',
+  ],
+  revguard: [
+    'Payment webhook',
+    'Firestore event ID check',
+    'Invoice recovery case',
+  ],
+  'crisis-os': [
+    'Guest room response',
+    'Firestore listener',
+    'Manager’s floor view',
+  ],
+  voiceguard: [
+    'Speech sample',
+    'Wav2Vec 2.0 and acoustic features',
+    'Prediction and explanation',
+  ],
+};
+const frames = {
+  muneemji: [
+    ['Home', 'Start a sale or check stock.'],
+    ['Sale', 'Pick a product and quantity.'],
+    ['Stock', 'Check the remaining quantity.'],
+    ['Reorder', 'Review low-stock items.'],
+  ],
+  revguard: [
+    ['Overview', 'Compare outstanding and recovered amounts.'],
+    ['Cases', 'Inspect the invoice and its recovery status.'],
+  ],
+};
+export default function Showcase({ p }) {
+  const [index, pick] = useState(0);
+  const slides = frames[p.id];
+  return (
+    <>
+      {slides && (
+        <section className="product-view">
+          <h4>Product tour</h4>
+          <div className="tour-buttons">
+            {slides.map(([name], i) => (
+              <button
+                key={name}
+                aria-pressed={i === index}
+                onClick={() => pick(i)}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+          <a
+            className={'crop ' + p.id}
+            href={p.shot}
+            target="_blank"
+            rel="noopener"
+            aria-label="Open full screenshot"
+          >
+            <img
+              src={p.shot}
+              alt={p.alt}
+              loading="lazy"
+              style={{
+                objectPosition:
+                  p.id === 'muneemji'
+                    ? (index * 100) / 3 + '% center'
+                    : 'center ' + index * 100 + '%',
+              }}
+            />
+            <Maximize2 size={28} />
+          </a>
+          <p aria-live="polite">{slides[index][1]}</p>
+        </section>
+      )}
+      <h4>System flow</h4>
+      <ol className="system-flow">
+        {flows[p.id].map((step, i) => (
+          <li key={step}>
+            {i > 0 && <ArrowDown size={16} aria-hidden="true" />}
+            <span>
+              <b>0{i + 1}</b>
+              {step}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </>
+  );
+}

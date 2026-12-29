@@ -297,3 +297,40 @@ test('Scroll scenes follow the viewport and honor reduced motion', async ({
   await expect(heading).toHaveCSS('animation-name', 'none');
   await expect(heading).toHaveCSS('clip-path', 'none');
 });
+
+test('Terminal history, project navigation and GitHub fallback', async ({
+  page,
+}) => {
+  await page.goto('/#terminal');
+  const input = page.getByLabel('Terminal command');
+  await input.fill('skills');
+  await input.press('Enter');
+  await expect(page.locator('.transcript')).toContainText('React');
+  await input.press('ArrowUp');
+  await expect(input).toHaveValue('skills');
+  const refresh = page.getByLabel('Refresh commits');
+  await page.route('https://api.github.com/**', (r) =>
+    r.fulfill({
+      json: [
+        {
+          sha: 'a'.repeat(40),
+          commit: { author: { date: '2026-12-28T03:00:00Z' } },
+        },
+      ],
+    }),
+  );
+  await refresh.click();
+  await expect(page.locator('.activity')).toContainText('Latest by Yashraj');
+  await page.route('https://api.github.com/**', (r) => r.abort());
+  await refresh.click();
+  await expect(page.locator('.activity')).toContainText('last known');
+  await expect(page.locator('.activity a').first()).toContainText('aaaaaaa');
+  await page.locator('.command-row').getByText('projects').click();
+  await page
+    .locator('.transcript')
+    .getByText(/MuneemJi/)
+    .click();
+  await expect(page.locator('.system-flow li')).toHaveCount(3);
+  await page.locator('.tour-buttons').getByText('Reorder').click();
+  await expect(page.locator('.product-view')).toContainText('low-stock');
+});

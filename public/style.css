@@ -4214,3 +4214,224 @@ h2 span {
     scale: 1;
   }
 }
+.terminal-link {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+}
+.terminal-link:hover {
+  color: var(--blue);
+}
+@media (max-width: 400px) {
+  .terminal-link {
+    display: none;
+  }
+}
+.console-shell {
+  margin-top: 5rem;
+  border: 1px solid #a39e92;
+  padding: clamp(10px, 1.5vw, 26px);
+  border-radius: 22px;
+  background: linear-gradient(155deg, #f3efe3, #ccc7b8);
+  box-shadow:
+    inset 0 3px #fff9,
+    0 5px #918e83,
+    0 12px 24px #0002;
+  scroll-margin-top: 2rem;
+}
+.phosphor {
+  background:
+    repeating-linear-gradient(#0000 0 2px, #0002 2px 3px),
+    radial-gradient(ellipse at top left, #193736, #0e1b20);
+  border-radius: 14px;
+  box-shadow: inset 0 5px 20px #000b;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  color: #d9ffeb;
+  font:
+    0.87rem/1.65 Mono,
+    monospace;
+}
+.phosphor :is(a, button, b, label) {
+  color: #8bffbc;
+}
+.phosphor :is(a, button):hover {
+  text-decoration: underline;
+  color: white;
+}
+.phosphor :focus-visible {
+  outline: 2px solid #ffda76;
+  outline-offset: 2px;
+}
+.terminal,
+.activity {
+  min-width: 0;
+  padding: clamp(16px, 2.6vw, 44px);
+}
+.console-label,
+.terminal form,
+.activity a,
+.command-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.console-label {
+  min-height: 36px;
+  font-weight: 650;
+  font-size: 1rem;
+}
+.transcript {
+  height: 9em;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: 8px 4px;
+  margin: 10px 0;
+  scrollbar-color: #79bda1 transparent;
+}
+.transcript a {
+  text-decoration: underline;
+  display: inline-block;
+  margin-right: 10px;
+}
+.transcript > div {
+  margin-bottom: 9px;
+}
+.terminal form {
+  border-bottom: 1px solid #86efbd70;
+  background: #0003;
+  padding-left: 10px;
+}
+.terminal input {
+  font: inherit;
+  font-size: 16px;
+  flex: 1;
+  min-width: 0;
+  background: none;
+  color: white;
+  border: none;
+}
+.command-row {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+.command-row button {
+  font: inherit;
+  font-size: 0.8rem;
+  padding: 5px 8px;
+  border: 1px solid #89fabb50;
+  border-radius: 5px;
+}
+.activity {
+  border-left: 1px dashed #94ebba55;
+}
+.activity button,
+.terminal form button {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+}
+.activity small {
+  color: #add7c7;
+  display: block;
+  margin: 6px 0 16px;
+}
+.activity a {
+  padding: 14px 0;
+  border-top: 1px solid #adffcb30;
+  font-size: clamp(0.74rem, 1vw, 0.91rem);
+}
+.activity time {
+  margin-left: auto;
+  color: #dcffef;
+}
+@media (max-width: 920px) {
+  .phosphor {
+    grid-template-columns: 1fr;
+  }
+  .activity {
+    border-left: none;
+    border-top: 1px dashed #94ebba55;
+  }
+}
+@media (max-width: 400px) {
+  .activity a {
+    gap: 4px;
+    font-size: 0.68rem;
+  }
+}
+.tour-buttons {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.tour-buttons button {
+  padding: 9px;
+  font: 600 0.85rem DM;
+  border-radius: 7px;
+  background: #deded877;
+  color: inherit;
+}
+.tour-buttons button[aria-pressed='true'] {
+  background: #233fff;
+  color: white;
+}
+.crop {
+  display: block;
+  position: relative;
+  aspect-ratio: 2.65;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid #8885;
+  margin: 0 auto 12px;
+}
+.crop.muneemji {
+  width: min(100%, 216px);
+  aspect-ratio: 414/970;
+}
+.crop img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.crop svg {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  padding: 6px;
+  background: #111d;
+  color: white;
+  border-radius: 6px;
+}
+.system-flow {
+  list-style: none;
+  padding: 0;
+}
+.system-flow li {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+.system-flow span {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #8886;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+.system-flow b {
+  font: 0.85rem Mono;
+  color: white;
+  background: #233fff;
+  border-radius: 5px;
+  padding: 5px;
+}

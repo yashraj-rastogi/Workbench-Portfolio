@@ -41,6 +41,8 @@ For browser tests, install Chromium once with `npx playwright install chromium`,
 | `src/archive.jsx` and `src/archive.json` | Awards, credentials and software catalog |
 | `src/window.jsx` | Shared title bar, window bounds, keyboard movement and expand controls |
 | `src/case.jsx` | Interactive project examples and the project window |
+| `src/console.jsx` | Portfolio commands, history and GitHub commit snapshots |
+| `src/showcase.jsx` | Screenshot tours and project architecture |
 | `src/sandbox.jsx` | Keyboard layout, drag behavior, gravity and collisions |
 | `public/style.css` | Colors, type, responsive layout, reduced motion and hardware details |
 | `public/index.html` | Page title, search snippet and link preview metadata |
@@ -51,6 +53,10 @@ For browser tests, install Chromium once with `npx playwright install chromium`,
 Before sharing a public version, review the displayed email address, availability, profile photo, credentials, résumé and project URLs. A link copied on a private deployment keeps the access restrictions of that deployment.
 
 ## Explore
+
+- Search for Terminal in Quick Find or visit `#terminal`. Type help, about, projects, skills, resume, contact or clear. Up and Down recall commands. Commands are local and never execute shell code.
+- The GitHub panel links to saved commits in four featured repositories. Refresh queries the public GitHub API for the latest commit by yashraj-rastogi on each default branch. A failed refresh keeps the last complete result.
+- Choose a screen in the MuneemJi or RevGuard tour to inspect it. Open the image to see the original capture.
 
 - Use the speaker beside Quick Find to enable mechanical sound effects for this visit. The page starts silent and generates the sounds locally after you opt in.
 - Scroll to reveal the section titles and disk labels. The transitions use native scroll timelines where supported. Reduced motion keeps the artwork still.
