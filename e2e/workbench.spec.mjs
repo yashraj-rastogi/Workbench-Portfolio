@@ -409,3 +409,23 @@ test('Contact draft is explicit and the physics bundle waits for Playground', as
   await expect(page.locator('.sandbox')).toBeVisible();
   expect(await physics()).toBe(true);
 });
+
+test('Recruiter landing page works without JavaScript', async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
+  try {
+    await page.goto('/recruiter/');
+    await expect(page.locator('.brief article')).toHaveCount(4);
+    await expect(page.getByText('MedEasy ↗')).toBeVisible();
+    const resume = await page
+      .getByText('Download résumé')
+      .evaluate((a) => a.href);
+    expect(new URL(resume).pathname).toBe('/Yashraj-Rastogi-Resume.pdf');
+    await page.getByText('MedEasy ↗').click();
+    await expect(page).toHaveURL(/\/#work\/medeasy$/);
+  } finally {
+    await page.close();
+  }
+});

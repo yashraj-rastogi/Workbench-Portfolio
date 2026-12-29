@@ -1,15 +1,21 @@
-export function metadata(template, env) {
+export function publicOrigin(env) {
+  if (env.VERCEL_ENV && env.VERCEL_ENV !== 'production') return '';
+
   const url =
     env.SITE_URL ||
     (env.VERCEL_ENV === 'production' && env.VERCEL_PROJECT_PRODUCTION_URL
       ? 'https://' + env.VERCEL_PROJECT_PRODUCTION_URL
       : '');
+  if (!url) return '';
+  const site = new URL(url);
+  if (site.protocol !== 'https:' || site.href !== site.origin + '/')
+    throw Error('SITE_URL must be an HTTPS origin');
+  return site.origin;
+}
+export function metadata(template, env) {
   let html = template;
-  if (url) {
-    const site = new URL(url);
-    if (site.protocol !== 'https:' || site.href !== site.origin + '/')
-      throw Error('SITE_URL must be an HTTPS origin');
-    const origin = site.origin;
+  const origin = publicOrigin(env);
+  if (origin) {
     html = html
       .replace(
         '<meta name="robots" content="noindex, nofollow" />',
@@ -27,7 +33,7 @@ export function metadata(template, env) {
       '<html lang="en-IN" data-delivery="enabled">',
     );
   const script = env.ANALYTICS_PATH;
-  if (url && script) {
+  if (origin && script) {
     if (!/^\/[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*\/script\.js$/.test(script))
       throw Error('Use a same-origin analytics path ending in /script.js');
     html = html.replace(

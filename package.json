@@ -8,8 +8,9 @@
     "format": "prettier --single-quote --write src/*.jsx test/*.mjs e2e/*.mjs playwright.config.mjs build.mjs public/index.html public/style.css",
     "dev": "node build.mjs --dev",
     "test": "node --test",
-    "check": "npm test && npm run build",
-    "test:e2e": "npm run build && playwright test"
+    "check": "npm test && npm run build && npm run verify:launch",
+    "test:e2e": "npm run build && playwright test",
+    "verify:launch": "node verify-launch.mjs"
   },
   "dependencies": {
     "@fontsource-variable/caveat": "^5.2.0",

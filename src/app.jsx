@@ -170,7 +170,7 @@ function Header() {
             {label}
           </a>
         ))}
-        <a href="?view=recruiter">Recruiter view</a>
+        <a href={__RECRUITER_URL__}>Recruiter view</a>
         <a
           className="mobile-contact"
           href="#contact"

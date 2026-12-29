@@ -78,7 +78,7 @@ function Output({ cmd }) {
     case 'chai':
       return <>☕ Chai break in Lucknow. Try amber for a warmer screen.</>;
     case 'recruiter':
-      return <a href="?view=recruiter">Open recruiter view ↗</a>;
+      return <a href={__RECRUITER_URL__}>Open recruiter view ↗</a>;
     case 'help':
       return 'Choose a command below or type one. ↑ and ↓ recall previous commands. Hint: try chai.';
     case 'about':

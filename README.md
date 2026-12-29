@@ -95,3 +95,16 @@ The default build is a private, noindex preview. Set `SITE_URL` to the public HT
 - Contact opens the visitor’s email app by default. For direct delivery deploy `api/contact.js` on Vercel, set `CONTACT_ENABLED=true`, `CONTACT_FROM` to a verified Resend sender and `RESEND_API_KEY` as a server secret. Set a request limit for POST /api/contact in the hosting firewall before enabling public traffic. The recipient is fixed in the function. A 202 means accepted by the provider. Mailbox delivery still needs checking.
 - Analytics is off by default. To enable Vercel Web Analytics, enable it in the production project and set `ANALYTICS_PATH` to the same-origin script path provided by that project. The script is omitted on builds without a public origin and skipped for Do Not Track or Global Privacy Control. No contact fields are passed to analytics.
 - On the homepage, the keyboard physics bundle loads near Playground. Quick Find and case windows load on demand. The four sample videos are in `public/assets/`. Keep their filenames and update the displayed duration and captions when replacing them.
+
+## Launch checks
+
+Vercel uses the repository root and the checked-in `vercel.json`. Leave manual build and output overrides disabled. The build runs tests, generates both pages and checks the packaged résumé, project links, videos, share image and indexing rules. An inherited SITE_URL is ignored on Vercel preview builds. A robots directive does not restrict access. Use deployment protection for confidential previews.
+
+For a local production rehearsal and a read-only check after launch, substitute the final domain below.
+
+```sh
+SITE_URL=https://example.org npm run check
+npm run verify:launch -- https://example.org
+```
+
+Use the homepage for the full experience and `/recruiter/` for applications. The latter renders at build time and works without JavaScript. Older `?view=recruiter` links remain supported. Test email delivery separately when enabled. The launch check never submits a message.

@@ -87,3 +87,18 @@ test('Contact checks the origin and input, fixes the recipient and handles faile
   await handler(req, res);
   assert.equal(res.code, 502);
 });
+
+test('Vercel preview stays private even with inherited production settings', () => {
+  const html = metadata(template, {
+    VERCEL_ENV: 'preview',
+    SITE_URL: 'https://example.org',
+    ANALYTICS_PATH: '/stats/script.js',
+  });
+  assert.match(html, /noindex/);
+  assert.doesNotMatch(html, /canonical|analytics.src/);
+  const prod = metadata(template, {
+    VERCEL_ENV: 'production',
+    VERCEL_PROJECT_PRODUCTION_URL: 'example.org',
+  });
+  assert.match(prod, /rel="canonical" href="https:\/\/example.org\/"/);
+});

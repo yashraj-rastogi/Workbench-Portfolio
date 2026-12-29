@@ -1,3 +1,4 @@
+import { generatePages } from './pages.mjs';
 import { metadata } from './metadata.mjs';
 import { build, context } from 'esbuild';
 import { cp, mkdir, readFile, writeFile, readdir } from 'node:fs/promises';
@@ -17,6 +18,7 @@ const options = {
   platform: 'browser',
   target: ['es2020'],
   define: {
+    __RECRUITER_URL__: JSON.stringify(dev ? '?view=recruiter' : './recruiter/'),
     'process.env.NODE_ENV': JSON.stringify(dev ? 'development' : 'production'),
   },
   legalComments: 'eof',
@@ -29,10 +31,12 @@ if (dev) {
 } else {
   await mkdir('dist', { recursive: true });
   await cp('public', 'dist', { recursive: true });
-  await writeFile(
-    'dist/index.html',
-    metadata(await readFile('public/index.html', 'utf8'), process.env),
+  const html = metadata(
+    await readFile('public/index.html', 'utf8'),
+    process.env,
   );
+  await writeFile('dist/index.html', html);
+  await generatePages(html, process.env);
   const result = await build(options);
   const pkgs = new Set(
     Object.keys(result.metafile.inputs)
