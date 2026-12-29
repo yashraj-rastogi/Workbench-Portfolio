@@ -1,14 +1,13 @@
+import DesktopWindow from './window';
 import { useEffect, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import {
-  X,
   RotateCcw,
   WifiOff,
   Globe,
   Github,
   BookOpen,
   Check,
-  Save,
   Undo2,
   ShieldCheck,
   Radio,
@@ -296,16 +295,14 @@ export default function Case({ p, choose }) {
     pane.current.scrollTop = 0;
   }, [p]);
   return (
-    <Dialog.Content className="window case" style={{ '--tint': p.tint }}>
-      <div className="titlebar">
-        <Save />
-        <Dialog.Title>
+    <DesktopWindow
+      style={{ '--tint': p.tint }}
+      title={
+        <>
           {p.name} <span>/ {p.type}</span>
-        </Dialog.Title>
-        <Dialog.Close aria-label="Close case study">
-          <X />
-        </Dialog.Close>
-      </div>
+        </>
+      }
+    >
       <article className="case-scroll" ref={pane}>
         <div className="case-lead">
           <p className="small">{p.role}</p>
@@ -368,6 +365,6 @@ export default function Case({ p, choose }) {
           </button>
         </div>
       </article>
-    </Dialog.Content>
+    </DesktopWindow>
   );
 }

@@ -10,7 +10,8 @@ export default defineConfig({
     launchOptions: { executablePath: process.env.CHROMIUM_PATH },
   },
   webServer: {
-    command: 'npx --no-install esbuild --servedir=dist --serve=127.0.0.1:4180',
+    command:
+      'npx --no-install esbuild --log-level=warning --servedir=dist --serve=127.0.0.1:4180',
     url: baseURL,
   },
 });

@@ -3316,3 +3316,53 @@ h2 span {
     display: inline;
   }
 }
+.window-tools {
+  display: none;
+}
+@media (min-width: 761px) and (min-height: 460px) {
+  .window-tools {
+    display: flex;
+    gap: 7px;
+    margin-left: auto;
+  }
+  .titlebar > button {
+    margin-left: 0;
+  }
+  .titlebar button {
+    width: 36px;
+    height: 34px;
+  }
+  .titlebar button svg {
+    width: 17px;
+    height: 17px;
+  }
+  .titlebar {
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    gap: 8px;
+  }
+  .titlebar:active {
+    cursor: grabbing;
+  }
+  .window-tools button:hover {
+    background: var(--blue);
+  }
+  .window-tools button:disabled {
+    cursor: default;
+    background: #ddddd9;
+    color: #888;
+    border-color: #aaa;
+  }
+  .window[data-expanded] {
+    width: calc(100vw - 36px);
+    height: calc(100dvh - 36px);
+    max-height: none;
+  }
+  .window[data-expanded] .titlebar {
+    cursor: default;
+  }
+  .window[data-expanded] .case-scroll {
+    padding-inline: max(40px, calc((100% - 850px) / 2));
+  }
+}

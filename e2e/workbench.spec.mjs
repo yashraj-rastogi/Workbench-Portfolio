@@ -72,3 +72,53 @@ test.describe('Touch', () => {
     ).toBeInViewport();
   });
 });
+
+test('Drag, nudge, expand and restore the project without losing demo state', async ({
+  page,
+}) => {
+  await page.locator('.project').first().press('Enter');
+  const win = page.getByRole('dialog');
+  const bar = win.locator('.titlebar');
+  await expect(bar).toBeVisible();
+  await bar.hover();
+  const start = await win.boundingBox();
+  await page.mouse.down();
+  await page.mouse.move(3000, 3000, { steps: 5 });
+  await page.mouse.up();
+  const moved = await win.boundingBox();
+  expect(moved.x).toBeGreaterThan(start.x);
+  expect(moved.x + moved.width).toBeLessThanOrEqual(1366);
+  expect(moved.y + moved.height).toBeLessThanOrEqual(850);
+  await expect(
+    win.getByRole('button', { name: 'Close case study' }),
+  ).toBeInViewport();
+  const center = win.getByRole('button', { name: 'Center window' });
+  await center.click();
+  await center.press('ArrowLeft');
+  expect((await win.boundingBox()).x).toBeCloseTo(start.x - 24, 0);
+  await center.press('Home');
+  expect((await win.boundingBox()).x).toBeCloseTo(start.x, 0);
+  await win.locator('.demo-buttons button').first().click();
+  const transaction = await win.locator('.demo').innerText();
+  await win.getByRole('button', { name: 'Expand window' }).click();
+  expect((await win.boundingBox()).width).toBeGreaterThan(start.width);
+  await win.getByRole('button', { name: 'Restore window' }).click();
+  expect(await win.locator('.demo').innerText()).toBe(transaction);
+  await page.setViewportSize({ width: 375, height: 700 });
+  await expect(center).toBeHidden();
+  await expect(
+    win.getByRole('button', { name: 'Close case study' }),
+  ).toBeInViewport();
+});
+
+test('Quick find retains input focus and opens a named desk entry', async ({
+  page,
+}) => {
+  await page.keyboard.press('Control+k');
+  const input = page.getByPlaceholder('Find a project, skill or page…');
+  await expect(input).toBeFocused();
+  await input.fill('Planlyyy');
+  await input.press('Enter');
+  await expect(page).toHaveURL(/#desk$/);
+  await expect(page.locator('#inspector')).toContainText('Planlyyy');
+});

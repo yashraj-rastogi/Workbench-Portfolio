@@ -1,3 +1,4 @@
+import DesktopWindow from './window';
 import DiskShelf from './drive';
 import { Desk, Desktop } from './desk';
 import { Shelf, Catalog } from './archive';
@@ -33,7 +34,6 @@ import {
   Search,
   CornerDownLeft,
   CodeXml,
-  Monitor,
 } from 'lucide-react';
 import { projects, contact, socials, about, extras, skills } from './profile';
 import Case from './case';
@@ -537,14 +537,7 @@ function rankItem(value, query) {
 function Finder({ choose, go, close }) {
   const [query, setQuery] = useState('');
   return (
-    <Dialog.Content className="window finder" aria-describedby={undefined}>
-      <div className="titlebar">
-        <Monitor />
-        <Dialog.Title>Yashraj’s desktop</Dialog.Title>
-        <Dialog.Close aria-label="Close quick find">
-          <X />
-        </Dialog.Close>
-      </div>
+    <DesktopWindow finder title="Yashraj’s desktop">
       <Command label="Search the portfolio" loop filter={rankItem}>
         <div className="searchbox">
           <Search />
@@ -656,7 +649,7 @@ function Finder({ choose, go, close }) {
           </span>
         </div>
       </Command>
-    </Dialog.Content>
+    </DesktopWindow>
   );
 }
 const sharedProject = () =>

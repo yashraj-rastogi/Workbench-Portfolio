@@ -34,6 +34,7 @@ For browser tests, install Chromium once with `npx playwright install chromium`,
 | `src/drive.jsx` | Disk shelf, pointer input and Drive A insertion animation |
 | `src/desk.jsx` | CRT shortcuts, project views and the project inspector |
 | `src/archive.jsx` and `src/archive.json` | Awards, credentials and software catalog |
+| `src/window.jsx` | Shared title bar, window bounds, keyboard movement and expand controls |
 | `src/case.jsx` | Interactive project examples and the project window |
 | `src/sandbox.jsx` | Keyboard layout, drag behavior, gravity and collisions |
 | `public/style.css` | Colors, type, responsive layout, reduced motion and hardware details |
@@ -49,6 +50,7 @@ Before sharing a public version, review the displayed email address, availabilit
 - Click the computer to open the desktop. Choose Find or use Ctrl/⌘ + K. Try “Java”, “payments”, “AI” or “Planlyyy”. Use the arrow keys, Enter and Escape to navigate.
 - Drag a disk to Drive A or tap it to load a case study. Escape cancels the animation. Enter, reduced motion and the List layout open the project immediately.
 - Switch between the disk shelf and the text list. Each case has a direct URL, for example `#work/muneemji`, `#work/revguard`, `#work/crisis-os` or `#work/voiceguard`.
+- On desktop, drag a title bar or focus the move button and use arrow keys. Click that button or press Home there to center. Double-click the project title bar to expand or restore it.
 - Try a stock reversal, replay a payment notification, change a room’s status or compare two generated waveform drawings. Each example keeps sample state locally while its window is open. No real orders, payments, emergency messages, recordings or model requests are generated.
 - In Playground, click, tap or keyboard-select a key for a real use case. Drag a key or use Shuffle, Drop, Pause and Reset to explore the physics. Motion only starts on interaction. The page respects the operating system’s reduced motion setting.
 
