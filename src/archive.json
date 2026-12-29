@@ -1,0 +1,188 @@
+{
+  "records": [
+    [
+      "Web Development",
+      "Sololearn · 2024",
+      "https://www.sololearn.com/en/certificates/CC-X5N51R2O"
+    ],
+    [
+      "Java",
+      "Sololearn · 2024",
+      "https://www.sololearn.com/en/certificates/CT-CD5ATFDK"
+    ],
+    [
+      "HeLa Crossroads",
+      "HeLa Labs · 2024",
+      "https://cdn.certifier.io/b997f3e6-396a-47f5-a85b-cd713f073bb1/credentials/01kcbdyn4bx62sq6j50tym2z6k/designs/01kcbdrf9d5qm27fy65eavvwaw/pKcgdumuQo.png"
+    ],
+    [
+      "Heat Sense • GDG Solution Challenge",
+      "Google Developer Groups · 2025",
+      "https://certificate.hack2skill.com/user/gdgscsubmissions/2025H2S01GSC-I11860"
+    ],
+    [
+      "Implement CI/CD Pipelines on Google Cloud",
+      "Google Cloud · Dec 2025",
+      "https://www.credly.com/badges/c88cbd86-689f-4d67-b679-17210217f83b"
+    ],
+    [
+      "Manage Kubernetes in Google Cloud",
+      "Google Cloud · Dec 2025",
+      "https://www.credly.com/badges/00bfd49d-a189-485d-b8c3-502d3caa0702"
+    ],
+    [
+      "Protect Sensitive Data with Data Loss Prevention",
+      "Google Cloud · Dec 2025",
+      "https://www.credly.com/badges/fbb2a6e0-f61e-4259-bda5-d5724f72e92e"
+    ],
+    [
+      "Prompt Design in Vertex AI",
+      "Google Cloud · Nov 2025",
+      "https://www.credly.com/badges/3f45c17a-9b38-4115-8824-0b18e42e90a8"
+    ],
+    [
+      "Analyze Speech and Language with Google APIs",
+      "Google Cloud · Oct 2025",
+      "https://www.credly.com/badges/831171bc-950d-46de-a68b-4e5b8a2dc8e7"
+    ],
+    [
+      "Monitoring in Google Cloud",
+      "Google Cloud · Oct 2025",
+      "https://www.credly.com/badges/84c3ffe1-f02e-4ec8-b764-9031ab27af1c"
+    ],
+    [
+      "App Building with AppSheet",
+      "Google Cloud · Oct 2025",
+      "https://www.credly.com/badges/6f6cca5c-e3d1-4458-9cd5-dbd14bdfd880"
+    ],
+    [
+      "Build a Website on Google Cloud",
+      "Google Cloud · Oct 2025",
+      "https://www.credly.com/badges/4b8e35ca-608e-400e-8560-ec403dfb1ae9"
+    ],
+    [
+      "Develop with Apps Script and AppSheet",
+      "Google Cloud · Oct 2025",
+      "https://www.credly.com/badges/ac0f505a-e036-486e-8cc4-cfa773c5dba7"
+    ],
+    [
+      "Implement Speech and Language Solutions with Pre-trained APIs",
+      "Google Cloud · Oct 2025",
+      "https://www.credly.com/badges/97a59520-a4ef-4ef4-9af6-9c1db0ead3e5"
+    ],
+    [
+      "Store, Process, and Manage Data on Google Cloud - Console",
+      "Google Cloud · Oct 2025",
+      "https://www.credly.com/badges/396bcc7b-9a6f-46a1-bb40-994b2086dcf0"
+    ],
+    [
+      "Set Up a Google Cloud Network",
+      "Google Cloud · Oct 2025",
+      "https://www.credly.com/badges/0d048a81-4fe1-47b4-ae11-15e60aae082b"
+    ],
+    [
+      "Get Started with Dataplex",
+      "Google Cloud · Oct 2025",
+      "https://www.credly.com/badges/de71a39e-cab6-45a1-b74c-70c73d38488e"
+    ],
+    [
+      "Get Started with Looker",
+      "Google Cloud · Oct 2025",
+      "https://www.credly.com/badges/349a6003-a0de-4795-9745-2e2f0c2bb552"
+    ],
+    [
+      "Implement Cloud Collaboration and Productivity Workflows",
+      "Google Cloud · Oct 2025",
+      "https://www.credly.com/badges/97202a77-da34-4d9a-ab6f-cb026b2daa15"
+    ],
+    [
+      "Deploy and Manage Applications on Google App Engine",
+      "Google Cloud · Oct 2025",
+      "https://www.credly.com/badges/7e6e8b2c-61a1-46e6-a72b-0ec992a02251"
+    ],
+    [
+      "Implement Cloud Storage and Data Protection Solutions",
+      "Google Cloud · Oct 2025",
+      "https://www.credly.com/badges/ea9ab331-a93a-4184-a95a-978e02189789"
+    ],
+    [
+      "The Basics of Google Cloud Compute",
+      "Google Cloud · Oct 2025",
+      "https://www.credly.com/badges/a06882df-33d6-4978-8fa7-e649a4220fc3"
+    ],
+    [
+      "Deploy and Secure Serverless APIs with API Gateway",
+      "Google Cloud · Oct 2025",
+      "https://www.credly.com/badges/2961ac55-99e9-4323-866f-c0a47d338a20"
+    ],
+    [
+      "Implement Event-Driven Messaging and Automation Workflows",
+      "Google Cloud · Oct 2025",
+      "https://www.credly.com/badges/71984c86-3d6c-40ed-b454-e69d1b261752"
+    ]
+  ],
+  "tools": [
+    {
+      "label": "Languages",
+      "skills": [
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "Python",
+        "C"
+      ]
+    },
+    {
+      "label": "Frontend",
+      "skills": [
+        "React.js (v18/v19)",
+        "Next.js 15",
+        "Tailwind CSS v4",
+        "TypeScript",
+        "HTML5",
+        "Progressive Web Apps"
+      ]
+    },
+    {
+      "label": "Backend",
+      "skills": [
+        "Node.js",
+        "Express.js",
+        "Django",
+        "FastAPI",
+        "Cloud Functions",
+        "Twilio API",
+        "Razorpay",
+        "Paytm sandbox"
+      ]
+    },
+    {
+      "label": "AI / ML",
+      "skills": [
+        "Google Gemini AI",
+        "Gemini function calling",
+        "PyTorch",
+        "Hugging Face",
+        "Wav2Vec 2.0",
+        "ElevenLabs",
+        "MediaPipe",
+        "Librosa",
+        "Explainable AI"
+      ]
+    },
+    {
+      "label": "Tools & DB",
+      "skills": [
+        "Firebase",
+        "MongoDB",
+        "Vercel",
+        "Git",
+        "GitHub",
+        "Figma",
+        "Canva",
+        "Postman",
+        "Vite"
+      ]
+    }
+  ]
+}

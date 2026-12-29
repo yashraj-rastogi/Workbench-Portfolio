@@ -1,0 +1,29 @@
+{
+  "name": "yashraj-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "format": "prettier --single-quote --write src/*.jsx build.mjs public/index.html public/style.css"
+  },
+  "dependencies": {
+    "@radix-ui/react-dialog": "1.1.15",
+    "@radix-ui/react-tabs": "1.1.13",
+    "@radix-ui/react-tooltip": "1.2.8",
+    "@fontsource/anton": "^5.2.0",
+    "@fontsource-variable/caveat": "^5.2.0",
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "@fontsource-variable/geist-mono": "^5.2.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "lucide-react": "0.545.0",
+    "cmdk": "1.1.1",
+    "matter-js": "0.20.0",
+    "motion": "12.23.26"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "prettier": "3.5.3"
+  }
+}
