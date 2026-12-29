@@ -6,6 +6,7 @@ const options = {
   entryPoints: { app: 'src/app.jsx' },
   bundle: true,
   minify: !dev,
+  write: !dev,
   format: 'esm',
   splitting: true,
   chunkNames: 'chunks/[name]-[hash]',
