@@ -12,7 +12,7 @@ import {
   Radio,
   MonitorCheck,
   Hotel,
-  AudioLines,
+  ShieldCheck,
   BrainCircuit,
   ScanSearch,
 } from 'lucide-react';
@@ -79,24 +79,24 @@ const paths = {
       'A manager can pass along room numbers that need follow-up. Change a reply to see the list update. A staff member reviews any AI-drafted notice before it goes out.',
     ],
   ],
-  voiceguard: [
+  medeasy: [
     [
-      AudioLines,
-      'Signal',
-      'Read the drawing',
-      'Compare the spacing and height of the peaks. Each drawing is generated in this page for illustration. Neither comes from a person’s recording.',
+      ShieldCheck,
+      'Consent',
+      'Start with memory off',
+      'The sample user prefers Hindi. The current chat can use that preference immediately. Carrying it into a later chat requires permission.',
     ],
     [
       BrainCircuit,
-      'Model',
-      'What the classifier uses',
-      'The real service uses a fine-tuned Wav2Vec 2.0 model on audio. It also measures acoustic features such as spectral smoothness. The drawings here contain no audio to classify.',
+      'Memory',
+      'Keep the choice visible',
+      'With permission, MedSaathi can save an approved note through Meko. Here the note lives only in this example. Closing the window clears it.',
     ],
     [
       ScanSearch,
-      'Review',
-      'What could change the result?',
-      'Compression and background noise can alter a clip’s acoustic features. I return an explanation alongside the prediction so a reviewer can consider recording quality before drawing conclusions.',
+      'Recall',
+      'Check a second conversation',
+      'Choose New chat to see what carries over. With memory off, the user needs to choose a language again. With it on, the next chat recalls Hindi.',
     ],
   ],
 };

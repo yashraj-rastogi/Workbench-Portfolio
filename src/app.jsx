@@ -4,8 +4,8 @@ import { Terminal } from 'lucide-react';
 import { SoundSwitch } from './feedback';
 import { ProfilePhoto, ResumePrinter } from './objects';
 import Lamp from './lamp';
-import { KeyboardLinks, KeyGuide, useSetting } from './shortcuts';
-import DesktopWindow from './window';
+import { KeyboardLinks, useSetting } from './shortcuts';
+import ContactForm from './contact';
 import DiskShelf from './drive';
 import { Desk, Desktop } from './desk';
 import { Shelf, Catalog } from './archive';
@@ -22,13 +22,12 @@ import {
 import * as Tooltip from '@radix-ui/react-tooltip';
 import * as Dialog from '@radix-ui/react-dialog';
 import * as Tabs from '@radix-ui/react-tabs';
-import { Command } from 'cmdk';
+
 import {
   FolderOpen,
   Mail,
   Menu,
   X,
-  Keyboard,
   FileText,
   Gamepad2,
   Globe2,
@@ -38,13 +37,42 @@ import {
   LayoutGrid,
   User,
   Search,
-  CornerDownLeft,
-  CodeXml,
 } from 'lucide-react';
-import { projects, contact, socials, about, extras, skills } from './profile';
-import Case from './case';
+import { projects, contact, socials, about } from './profile';
+const Case = lazy(() => import('./case'));
+const Finder = lazy(() => import('./finder'));
 
 const Sandbox = lazy(() => import('./sandbox'));
+function Playground({ selection }) {
+  const ref = useRef(null);
+  const [near, set] = useState(false);
+  useEffect(() => {
+    if (!window.IntersectionObserver) {
+      set(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          set(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '600px' },
+    );
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className="play-space">
+      {(near || selection) && (
+        <Suspense fallback={<p role="status">Opening playground…</p>}>
+          <Sandbox selection={selection} />
+        </Suspense>
+      )}
+    </div>
+  );
+}
 const links = [
   ['work', 'Work', FolderOpen],
   ['about', 'About', User],
@@ -52,7 +80,7 @@ const links = [
   ['contact', 'Contact', Mail],
   ['desk', 'More from my desk', FolderOpen],
   ['terminal', 'Terminal and GitHub activity', Terminal],
-  ['awards', 'Trophy shelf and credentials', FolderOpen],
+  ['awards', 'Achievement cabinet, trophies and credentials', FolderOpen],
 ];
 const external = { target: '_blank', rel: 'noopener noreferrer' };
 function Blink({ logo = false, monitor = false, wink = false }) {
@@ -534,6 +562,7 @@ function Footer({ onStart }) {
           </div>
           <ResumePrinter />
         </div>
+        <ContactForm />
         <div className="last">
           <span>© 2026 Yashraj Rastogi</span>
           <a href={contact.github} {...external}>
@@ -548,131 +577,6 @@ function Footer({ onStart }) {
         </div>
       </div>
     </footer>
-  );
-}
-function rankItem(value, query) {
-  const text = value.toLowerCase(),
-    terms = query.toLowerCase().trim().split(/\s+/);
-  if (!terms.every((term) => text.includes(term))) return 0;
-  return text.startsWith(terms[0]) ? 1 : 0.65;
-}
-function Finder({ choose, go, close, keys, toggleKeys }) {
-  const [query, setQuery] = useState('');
-  return (
-    <DesktopWindow finder title="Yashraj’s desktop">
-      <Command label="Search the portfolio" loop filter={rankItem}>
-        <div className="searchbox">
-          <Search />
-          <Command.Input
-            autoFocus
-            value={query}
-            onValueChange={setQuery}
-            placeholder="Find a project, skill or page…"
-          />
-        </div>
-        <Command.List>
-          <Command.Empty>
-            No matches. Try “AI”, “payments” or “about”.
-          </Command.Empty>
-          <Command.Group heading="Project disks">
-            {projects.map((p) => (
-              <Command.Item
-                key={p.id}
-                value={
-                  p.name +
-                  ' ' +
-                  p.type +
-                  ' ' +
-                  p.stack.join(' ') +
-                  ' ' +
-                  p.summary +
-                  ' ' +
-                  ({
-                    revguard: 'payments billing webhooks',
-                    voiceguard: 'AI ML synthetic audio',
-                    muneemji: 'retail kirana offline',
-                    'crisis-os': 'AI safety',
-                  }[p.id] || '')
-                }
-                onSelect={() => choose(p)}
-              >
-                <p.icon />
-                <b>{p.name}</b>
-                <span>{p.type}</span>
-              </Command.Item>
-            ))}
-          </Command.Group>
-          {query.trim() && (
-            <>
-              <Command.Group heading="Toolkit">
-                {skills.map(([name, Icon], i) => (
-                  <Command.Item
-                    key={name}
-                    value={name + ' skill'}
-                    onSelect={() => go('playground', i)}
-                  >
-                    <Icon />
-                    <b>{name}</b>
-                    <span>Show how I use it</span>
-                  </Command.Item>
-                ))}
-              </Command.Group>
-              <Command.Group heading="More from my desk">
-                {extras.map(([name, desc, tag], i) => (
-                  <Command.Item
-                    key={name}
-                    value={name + ' ' + desc + ' ' + tag}
-                    onSelect={() => go('desk', i)}
-                  >
-                    <Globe2 />
-                    <b>{name}</b>
-                    <span>{tag}</span>
-                  </Command.Item>
-                ))}
-              </Command.Group>
-            </>
-          )}
-          <Command.Group heading="Go to">
-            {links.map(([id, name, Icon]) => (
-              <Command.Item
-                key={id}
-                onSelect={() => go(id)}
-                value={
-                  name +
-                  (id === 'about'
-                    ? ' experience awards university'
-                    : id === 'playground'
-                      ? ' skills technologies physics'
-                      : '')
-                }
-              >
-                <Icon />
-                {name}
-              </Command.Item>
-            ))}
-            <Command.Item
-              onSelect={() => {
-                window.open(contact.cv, '_blank', 'noopener');
-                close();
-              }}
-              value="Resume cv résumé pdf"
-            >
-              <FileText />
-              Résumé
-            </Command.Item>
-          </Command.Group>
-        </Command.List>
-      </Command>
-      <KeyGuide enabled={keys} toggle={toggleKeys} />
-      <div className="finder-foot">
-        <span>
-          <Keyboard /> Use arrow keys to browse
-        </span>
-        <span>
-          <CornerDownLeft /> Open
-        </span>
-      </div>
-    </DesktopWindow>
   );
 }
 const sharedProject = () =>
@@ -765,9 +669,7 @@ function Portfolio() {
                 These are the tools I use. Toss a key around or select one to
                 see where I used it.
               </p>
-              <Suspense fallback={<p>Setting up the workbench…</p>}>
-                <Sandbox selection={selection} />
-              </Suspense>
+              <Playground selection={selection} />
               <Catalog />
             </div>
           </section>
@@ -781,24 +683,37 @@ function Portfolio() {
         >
           <Dialog.Portal>
             <Dialog.Overlay className="backdrop" />
-            {pane === 'finder' ? (
-              <Finder
-                keys={keys}
-                toggleKeys={toggleKeys}
-                choose={show}
-                go={(id, index) => {
-                  to.current = id;
-                  if (index !== undefined) {
-                    if (id === 'desk') setDesk(index);
-                    if (id === 'playground') select({ index });
-                  }
-                  close();
-                }}
-                close={close}
-              />
-            ) : pane ? (
-              <Case key={pane.id} p={pane} choose={show} />
-            ) : null}
+            <Suspense
+              fallback={
+                <Dialog.Content className="loading-window">
+                  <Dialog.Title>Opening…</Dialog.Title>
+                  <Dialog.Description>
+                    Loading the desktop window.
+                  </Dialog.Description>
+                  <Dialog.Close>Cancel</Dialog.Close>
+                </Dialog.Content>
+              }
+            >
+              {pane === 'finder' ? (
+                <Finder
+                  links={links}
+                  keys={keys}
+                  toggleKeys={toggleKeys}
+                  choose={show}
+                  go={(id, index) => {
+                    to.current = id;
+                    if (index !== undefined) {
+                      if (id === 'desk') setDesk(index);
+                      if (id === 'playground') select({ index });
+                    }
+                    close();
+                  }}
+                  close={close}
+                />
+              ) : pane ? (
+                <Case key={pane.id} p={pane} choose={show} />
+              ) : null}
+            </Suspense>
           </Dialog.Portal>
         </Dialog.Root>
         <FocusReturn active={!!pane} restore={restore} />

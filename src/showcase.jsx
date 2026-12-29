@@ -16,10 +16,10 @@ const flows = {
     'Firestore listener',
     'Manager’s floor view',
   ],
-  voiceguard: [
-    'Speech sample',
-    'Wav2Vec 2.0 and acoustic features',
-    'Prediction and explanation',
+  medeasy: [
+    'User approves a note',
+    'MedSaathi checks memory consent',
+    'Meko retrieves the note for the next chat',
   ],
 };
 const frames = {

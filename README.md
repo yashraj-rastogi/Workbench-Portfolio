@@ -69,16 +69,16 @@ Before sharing a public version, review the displayed email address, availabilit
 - Hover over the illustrated keyboard for P (Projects), A (About), R (Résumé) and C (Contact). Turn off single-key navigation in Quick Find. Try clicking the smile sticker on the case.
 - Click the computer to open the desktop. Choose Find or use Ctrl/⌘ + K. Try “Java”, “payments”, “AI” or “Planlyyy”. Use the arrow keys, Enter and Escape to navigate.
 - Drag a disk to Drive A or tap it to load a case study. Escape cancels the animation. Enter, reduced motion and the List layout open the project immediately.
-- Switch between the disk shelf and the text list. Each case has a direct URL, for example `#work/muneemji`, `#work/revguard`, `#work/crisis-os` or `#work/voiceguard`.
+- Switch between the disk shelf and the text list. Each case has a direct URL, for example `#work/muneemji`, `#work/revguard`, `#work/crisis-os` or `#work/medeasy`.
 - On desktop, drag a title bar or focus the move button and use arrow keys. Click that button or press Home there to center. Double-click the project title bar to expand or restore it.
-- Try a stock reversal, replay a payment notification, change a room’s status or compare two generated waveform drawings. Each example keeps sample state locally while its window is open. No real orders, payments, emergency messages, recordings or model requests are generated.
+- Try a stock reversal, replay a payment notification, change a room’s status or toggle preference memory in MedEasy. Each example keeps sample state locally while its window is open. No real orders, payments, emergency messages, recordings or model requests are generated.
 - Open **Trace this example** inside a case study and follow the three steps. Leave it open while changing the sample to see how the result changes.
 - Flip the photo in About for the developer ID. Click the printer in Contact to download the one-page résumé.
 - In Playground, click, tap or keyboard-select a key for a real use case. Drag a key or use Shuffle, Drop, Pause and Reset to explore the physics. Motion only starts on interaction. The page respects the operating system’s reduced motion setting.
 
 ## Evidence and scope
 
-The [MuneemJi engineering notes](https://github.com/yashraj-rastogi/muneemji/blob/main/docs/ENGINEERING.md) describe an in-memory stock calculation benchmark. The [RevGuard test notes](https://github.com/yashraj-rastogi/RevGuard/blob/main/docs/PORTFOLIO.md) describe a local emulator replay test. These measurements do not represent production traffic. VoiceGuard’s ranking refers to the competition. Its portfolio example is a visual illustration.
+The [MuneemJi engineering notes](https://github.com/yashraj-rastogi/muneemji/blob/main/docs/ENGINEERING.md) describe an in-memory stock calculation benchmark. The [RevGuard test notes](https://github.com/yashraj-rastogi/RevGuard/blob/main/docs/PORTFOLIO.md) describe a local emulator replay test. These measurements do not represent production traffic. VoiceGuard’s ranking refers to the competition. The certificate records Top 2%.
 
 ## Design references and libraries
 
@@ -87,3 +87,11 @@ The [MuneemJi engineering notes](https://github.com/yashraj-rastogi/muneemji/blo
 - [21st.dev command palette](https://preview.21st.dev/%40uvain/components/command-menu-palette), [dock](https://preview.21st.dev/%40ruixen.ui/components/dock) and [Aceternity 3D Card](https://ui.aceternity.com/components/3d-card-effect) provided interaction references. The computer, animated pixel face, disk artwork and keyboard are custom to this site.
 - React, Radix UI Dialog, Tabs and Tooltip, cmdk, Motion for React, Matter.js and Lucide React power the interface. Anton, DM Sans, Geist Mono and Caveat are served locally. The build writes dependency notices to `dist/vendor/licenses.txt`.
 
+
+## Production configuration
+
+The default build is a private, noindex preview. Set `SITE_URL` to the public HTTPS origin on production only, or let the Vercel production build use `VERCEL_PROJECT_PRODUCTION_URL`. Check canonical and preview image URLs after building. Rebuild when changing environment settings.
+
+- Contact opens the visitor’s email app by default. For direct delivery deploy `api/contact.js` on Vercel, set `CONTACT_ENABLED=true`, `CONTACT_FROM` to a verified Resend sender and `RESEND_API_KEY` as a server secret. Set a request limit for POST /api/contact in the hosting firewall before enabling public traffic. The recipient is fixed in the function. A 202 means accepted by the provider. Mailbox delivery still needs checking.
+- Analytics is off by default. To enable Vercel Web Analytics, enable it in the production project and set `ANALYTICS_PATH` to the same-origin script path provided by that project. The script is omitted on builds without a public origin and skipped for Do Not Track or Global Privacy Control. No contact fields are passed to analytics.
+- On the homepage, the keyboard physics bundle loads near Playground. Quick Find and case windows load on demand. The four sample videos are in `public/assets/`. Keep their filenames and update the displayed duration and captions when replacing them.

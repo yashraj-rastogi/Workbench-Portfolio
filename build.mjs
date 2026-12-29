@@ -1,3 +1,4 @@
+import { metadata } from './metadata.mjs';
 import { build, context } from 'esbuild';
 import { cp, mkdir, readFile, writeFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -28,6 +29,10 @@ if (dev) {
 } else {
   await mkdir('dist', { recursive: true });
   await cp('public', 'dist', { recursive: true });
+  await writeFile(
+    'dist/index.html',
+    metadata(await readFile('public/index.html', 'utf8'), process.env),
+  );
   const result = await build(options);
   const pkgs = new Set(
     Object.keys(result.metafile.inputs)

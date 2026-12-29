@@ -38,8 +38,8 @@ test('Escape cancels an insertion. Keyboard and list navigation skip animation.'
     .getByText('List')
     .click();
   await expect(page.locator('.drive')).toHaveCount(0);
-  await page.getByRole('button', { name: /Open VoiceGuard/ }).click();
-  await expect(page).toHaveURL(/#work\/voiceguard$/);
+  await page.getByRole('button', { name: /Open MedEasy/ }).click();
+  await expect(page).toHaveURL(/#work\/medeasy$/);
 });
 
 test('Reduced motion opens the project directly', async ({ page }) => {
@@ -161,11 +161,11 @@ test('Desk lamp remembers the setting, and the sticker toggles pixel shades', as
   await page.getByRole('button', { name: 'Wake desktop' }).click();
   await page.getByRole('link', { name: 'Desk', exact: true }).click();
   await expect(page).toHaveURL(/#desk$/);
-  await page.getByRole('button', { name: 'MedEasy' }).click();
+  await page.getByRole('button', { name: 'VoiceGuard' }).click();
   await page.getByRole('button', { name: 'Tapes' }).click();
-  await expect(page.locator('#inspector')).toContainText('MedEasy');
+  await expect(page.locator('#inspector')).toContainText('VoiceGuard');
   await page.locator('.switcher').getByText('List').click();
-  await expect(page.locator('#inspector')).toContainText('MedEasy');
+  await expect(page.locator('#inspector')).toContainText('VoiceGuard');
 });
 
 test('Header and hero controls stay separate on phones, tablets and desktops', async ({
@@ -221,11 +221,13 @@ test('Each walkthrough reflects the demo and the selected stage', async ({
   await dialog.getByRole('button', { name: 'I need help' }).click();
   await trace.getByRole('tab', { name: 'Manager' }).click();
   await expect(trace).toContainText('Follow up · 204');
-  await open('voiceguard');
-  await dialog.getByRole('button', { name: 'Sample B' }).click();
-  await expect(trace).toContainText('Sample B · repeating peaks');
-  await trace.getByRole('tab', { name: 'Model' }).click();
-  await expect(trace).toContainText('no model request');
+  await open('medeasy');
+  await dialog.getByRole('button', { name: 'New chat' }).click();
+  await trace.getByRole('tab', { name: 'Recall' }).click();
+  await expect(trace).toContainText('No preference found');
+  await dialog.getByRole('button', { name: 'Remember Hindi' }).click();
+  await dialog.getByRole('button', { name: 'New chat' }).click();
+  await expect(trace).toContainText('Hindi recalled');
 });
 
 test('Flip the photo both ways and download the existing PDF on a phone', async ({
@@ -369,7 +371,7 @@ test('Secret terminal palette and four playable sample clips', async ({
       cmd === 'amber' ? 1 : 0,
     );
   }
-  for (const id of ['muneemji', 'revguard', 'crisis-os', 'voiceguard']) {
+  for (const id of ['muneemji', 'revguard', 'crisis-os', 'medeasy']) {
     await page.goto('/#work/' + id);
     await page.locator('.reel summary').click();
     const video = page.locator('video');
@@ -380,4 +382,30 @@ test('Secret terminal palette and four playable sample clips', async ({
     await page.locator('.reel summary').click();
     await expect.poll(() => video.evaluate((el) => el.paused)).toBeTruthy();
   }
+});
+test('Contact draft is explicit and the physics bundle waits for Playground', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const physics = () =>
+    page.evaluate(() =>
+      performance
+        .getEntriesByType('resource')
+        .some((e) => e.name.includes('/sandbox-')),
+    );
+  expect(await physics()).toBe(false);
+  await page.locator('.composer summary').click();
+  await expect(page.locator('.composer')).toContainText('Open email draft');
+  await page.getByLabel('Your name').fill('Visitor');
+  await page
+    .getByLabel('Email address', { exact: true })
+    .fill('visitor@example.org');
+  await page.getByLabel('Message', { exact: true }).fill('   ');
+  await page.getByText('Open email draft', { exact: true }).click();
+  await expect(page.locator('.composer [role=status]')).toContainText(
+    'Check your name',
+  );
+  await page.locator('#playground').scrollIntoViewIfNeeded();
+  await expect(page.locator('.sandbox')).toBeVisible();
+  expect(await physics()).toBe(true);
 });

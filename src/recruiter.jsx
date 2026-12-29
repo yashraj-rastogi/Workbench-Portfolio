@@ -40,7 +40,7 @@ export default function Recruiter() {
             <small>{p.stack.join(' · ')}</small>
           </div>
           <div>
-            <a href={p.live}>Demo ↗</a>
+            <a href={p.live}>{p.id === 'medeasy' ? 'Guide' : 'Demo'} ↗</a>
             <a href={contact.github + '/' + p.repo}>Code ↗</a>
           </div>
         </article>

@@ -76,7 +76,9 @@ export function Shelf() {
                   {!i && (
                     <>
                       {' '}
-                      <a href="#work/voiceguard">Explore VoiceGuard ↗</a>
+                      <a href="https://github.com/yashraj-rastogi/voice-detection-api">
+                        Explore VoiceGuard ↗
+                      </a>
                     </>
                   )}
                 </div>

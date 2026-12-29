@@ -5,7 +5,7 @@ import {
   List,
   ShoppingBasket,
   GraduationCap,
-  Pill,
+  AudioLines,
   Scale,
   CalendarCheck,
   ArrowUpRight,
@@ -16,12 +16,12 @@ import {
   Save,
 } from 'lucide-react';
 import { extras } from './profile';
-const icons = [ShoppingBasket, GraduationCap, Pill, Scale, CalendarCheck];
+const icons = [ShoppingBasket, GraduationCap, AudioLines, Scale, CalendarCheck];
 const colors = ['#ffcb55', '#7db4ff', '#82d9b4', '#c6aeff', '#ff9983'];
 const notes = [
   'A shopper scans a basket and gets an itemized bill. The shopkeeper can ask about sales in Hindi, Hinglish or English.',
   'Students collect academic records in one place. Faculty can review achievements before they appear in institutional reports.',
-  'Turn a prescription into a digital medicine list and look for a pharmacy nearby.',
+  'A speech classifier pairs its prediction with an explanation of acoustic features. VoiceGuard placed fifth at the India AI Impact Buildathon.',
   'A reader can understand a government notice in Hindi or English, identify the next step and draft an RTI request.',
   'I built this personal study planner so friends could agree on a goal and check in with each other.',
 ];

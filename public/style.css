@@ -4617,3 +4617,109 @@ h2 span {
   color: #183ed2;
   text-decoration: underline;
 }
+.play-space {
+  min-height: 540px;
+  display: flow-root;
+}
+.loading-window {
+  position: fixed;
+  inset: 40% auto auto 50%;
+  transform: translateX(-50%);
+  padding: 24px;
+  z-index: 999;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 14px;
+}
+.composer {
+  max-width: 740px;
+  margin-top: 30px;
+  background: #faf9f3;
+  color: #171719;
+  border-radius: 12px;
+  box-shadow: 0 4px #12162b;
+}
+.composer summary {
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.composer summary::after {
+  content: '+';
+  margin-left: auto;
+  font: 1.25rem Mono;
+}
+.composer[open] summary::after {
+  content: '−';
+}
+.composer form {
+  padding: 0 22px 20px;
+}
+.composer fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  border: 0;
+  min-width: 0;
+  padding: 0;
+}
+.composer label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  min-width: 0;
+}
+.composer textarea,
+.composer input {
+  border: 1px solid #95959d;
+  border-radius: 7px;
+  background: white;
+  padding: 12px;
+  min-width: 0;
+  width: 100%;
+  font: 400 1rem DM;
+  resize: vertical;
+  color: #15161a;
+}
+.composer fieldset > *:nth-child(n + 4) {
+  grid-column: 1/-1;
+}
+.composer fieldset button {
+  justify-self: start;
+}
+.composer p,
+.composer [role='status'] {
+  font: 450 0.95rem/1.5 DM;
+}
+.composer [role='status']:not(:empty) {
+  margin-top: 18px;
+}
+.composer a {
+  text-decoration: underline;
+}
+.composer .ink {
+  background: #171719;
+  color: white;
+}
+:is(input, textarea, summary):focus-visible {
+  outline: 3px solid #fa752e;
+  outline-offset: 3px;
+}
+.composer :focus-visible {
+  outline: 3px solid #2046de;
+  outline-offset: 2px;
+}
+@media (max-width: 560px) {
+  .composer fieldset {
+    grid-template-columns: 1fr;
+  }
+  .composer form {
+    padding-inline: 14px;
+  }
+  .composer summary {
+    padding-inline: 14px;
+  }
+}

@@ -14,7 +14,6 @@ import {
   ShieldCheck,
   Radio,
   Link,
-  AudioLines,
 } from 'lucide-react';
 import { projects, contact } from './profile';
 const kg = (g) => (g / 1000).toFixed(2).replace(/0$/, '') + ' kg';
@@ -240,64 +239,46 @@ function Hotel() {
     </>
   );
 }
-function Sound() {
-  const [sample, set] = useState(0);
+function Memory() {
+  const [allowed, allow] = useState(false);
+  const [next, start] = useState(false);
+  const current = next
+    ? allowed
+      ? 'Hindi recalled'
+      : 'No preference found'
+    : 'Hindi selected';
   return (
     <>
       <div className="demo-head">
-        <span>Speech patterns</span>
-        <span>
-          <AudioLines />
-          Illustration
-        </span>
+        <span>MedSaathi · {next ? 'New chat' : 'First chat'}</span>
+        <span>Memory {allowed ? 'on' : 'off'}</span>
       </div>
-      <svg
-        className="wave-demo"
-        viewBox="0 0 480 72"
-        role="img"
-        aria-label={
-          sample
-            ? 'A smooth, repeating envelope'
-            : 'A waveform with varied spacing and pauses'
-        }
-      >
-        {Array.from({ length: 120 }, (_, i) => {
-          const peak = sample
-            ? Math.abs(Math.sin(i * 0.093))
-            : Math.abs(Math.sin(i * 0.106) * Math.cos(i * 0.08));
-          const h =
-            2 + (sample ? 28 * peak : 34 * peak * Math.abs(Math.cos(i * 1.75)));
-          return (
-            <path
-              key={i}
-              d={'M' + (2 + i * 4) + ' ' + (36 - h) + 'v' + h * 2}
-              stroke={sample ? '#4b37da' : '#171717'}
-              strokeWidth="2.7"
-              strokeLinecap="round"
-            />
-          );
-        })}
-      </svg>
       <div className="demo-buttons">
-        {['Sample A', 'Sample B'].map((s, i) => (
-          <button key={i} onClick={() => set(i)} aria-pressed={sample === i}>
-            {s}
-          </button>
-        ))}
+        <button
+          aria-pressed={allowed}
+          onClick={() => {
+            allow(!allowed);
+            start(false);
+          }}
+        >
+          {allowed ? 'Turn off memory' : 'Remember Hindi'}
+        </button>
+        <button onClick={() => start(!next)}>
+          {next ? 'First chat' : 'New chat'}
+        </button>
       </div>
       <p role="status">
-        {sample
-          ? 'The peaks repeat at regular intervals.'
-          : 'The peaks vary in height and spacing.'}{' '}
-        These are illustrations. A waveform alone cannot establish who or what
-        produced a voice.
+        {current}.{' '}
+        {next && !allowed
+          ? 'Choose a language again.'
+          : 'Sample preference only.'}
       </p>
       <Trace
-        id="voiceguard"
+        id="medeasy"
         readings={[
-          sample ? 'Sample B · repeating peaks' : 'Sample A · uneven peaks',
-          'Illustration only · no model request',
-          'No prediction for this drawing',
+          allowed ? 'Consent granted' : 'Consent not given',
+          allowed ? '1 sample note' : '0 saved notes',
+          current,
         ]}
       />
     </>
@@ -307,7 +288,7 @@ const demos = {
   muneemji: Ledger,
   revguard: Payments,
   'crisis-os': Hotel,
-  voiceguard: Sound,
+  medeasy: Memory,
 };
 function Share() {
   const [message, setMessage] = useState('');

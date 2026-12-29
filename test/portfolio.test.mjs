@@ -46,7 +46,7 @@ test('Every desktop shortcut points at an existing section', async () => {
 test('Featured disks have unique case links, demos and local media', async () => {
   const ids = projects.map((p) => p.id);
   assert.equal(new Set(ids).size, ids.length);
-  for (const id of ['muneemji', 'revguard', 'crisis-os', 'voiceguard'])
+  for (const id of ['muneemji', 'revguard', 'crisis-os', 'medeasy'])
     assert.ok(ids.includes(id));
   for (const project of projects) {
     assert.ok(project.play && project.summary);

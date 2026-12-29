@@ -6,11 +6,7 @@ const snapshot = [
   ['muneemji', 'bc70e432bd6b978cecc47dbdddd63136aedb50c5', '2026-12-27'],
   ['RevGuard', '7cdcfac9e9befe451d2172992e4780e9032fb2ba', '2026-12-26'],
   ['Crisis-OS', '0e6056b3a93e56227d73dd96184cf42606edc16b', '2026-04-27'],
-  [
-    'voice-detection-api',
-    '146e31a31f30590c2aa9059782bc43b0a824352b',
-    '2026-02-12',
-  ],
+  ['medeasy', '4fbd8e2e3eda5a782c5af51275a130bc18c88fbf', '2026-12-23'],
 ];
 function Activity() {
   const [rows, set] = useState(snapshot);
