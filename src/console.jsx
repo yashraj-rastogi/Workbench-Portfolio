@@ -75,8 +75,16 @@ function Activity() {
 const commands = ['about', 'projects', 'skills', 'resume', 'contact', 'clear'];
 function Output({ cmd }) {
   switch (cmd) {
+    case 'amber':
+      return 'Amber monitor unlocked. Type green to restore the original screen.';
+    case 'green':
+      return 'Green monitor restored.';
+    case 'chai':
+      return <>☕ Chai break in Lucknow. Try amber for a warmer screen.</>;
+    case 'recruiter':
+      return <a href="?view=recruiter">Open recruiter view ↗</a>;
     case 'help':
-      return 'Choose a command below or type one. ↑ and ↓ recall previous commands.';
+      return 'Choose a command below or type one. ↑ and ↓ recall previous commands. Hint: try chai.';
     case 'about':
       return (
         <>
@@ -111,6 +119,7 @@ function Output({ cmd }) {
 }
 
 export default function Console() {
+  const [amber, setAmber] = useState(false);
   const [log, write] = useState(['help']);
   const [value, type] = useState('');
   const input = useRef(null),
@@ -124,6 +133,7 @@ export default function Console() {
   function run(raw) {
     const cmd = raw.trim().toLowerCase();
     if (!cmd) return;
+    if (cmd === 'amber' || cmd === 'green') setAmber(cmd === 'amber');
     history.current = [cmd, ...history.current].slice(0, 30);
     cursor.current = 0;
     write((old) => (cmd === 'clear' ? [] : [...old.slice(-12), cmd]));
@@ -148,7 +158,7 @@ export default function Console() {
       id="terminal"
       aria-label="Workbench terminal"
     >
-      <div className="phosphor">
+      <div className="phosphor" data-amber={amber || undefined}>
         <div className="terminal">
           <div className="console-label">
             <Terminal size={19} /> YR / Terminal

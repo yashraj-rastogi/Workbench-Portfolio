@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FolderOpen, ArrowUpRight, Monitor, Search } from 'lucide-react';
 import { records, tools } from './archive.json';
-import { credential } from './profile';
+import { credential, about } from './profile';
 function Cup({ i }) {
   return (
     <svg
@@ -29,19 +29,34 @@ function Cup({ i }) {
 }
 export function Shelf() {
   const [q, search] = useState('');
-  const matches = records.filter(([name, issuer]) =>
-    (name + ' ' + issuer).toLowerCase().includes(q.trim().toLowerCase()),
+  const [selected, select] = useState(null);
+  const [filter, choose] = useState('All');
+  const categories = ['All', 'Badges', 'Certificates'];
+  const matches = records.filter(
+    ([name, issuer, url]) =>
+      (filter === 'All' ||
+        (filter === 'Badges') === url.includes('credly.com/badges/')) &&
+      (name + ' ' + issuer).toLowerCase().includes(q.trim().toLowerCase()),
   );
   return (
     <div className="frame awards" id="awards">
-      <h3>Trophy shelf</h3>
+      <h3>Achievement cabinet</h3>
       <div className="prizes">
         {['India AI Impact Buildathon', 'CodeRush', 'Hack Nerds'].map(
           (title, i) => (
             <div key={title}>
-              <Cup i={i} />
+              <button
+                className="inspect"
+                aria-expanded={selected === i}
+                onClick={() => select(selected === i ? null : i)}
+              >
+                <Cup i={i} />
+                <span>
+                  {selected === i ? 'Close' : 'Inspect'} {title}
+                </span>
+              </button>
               <strong>{i ? 'Top 10 finalist' : '5th nationally'}</strong>
-              <b>{title}</b>
+
               <span>
                 {
                   [
@@ -51,6 +66,21 @@ export function Shelf() {
                   ][i]
                 }
               </span>
+              {selected === i && (
+                <div className="plaque">
+                  {
+                    about.Recognition.find(([, org]) =>
+                      org.startsWith(title),
+                    )?.[3]
+                  }
+                  {!i && (
+                    <>
+                      {' '}
+                      <a href="#work/voiceguard">Explore VoiceGuard ↗</a>
+                    </>
+                  )}
+                </div>
+              )}
               {!i && (
                 <a href={credential} target="_blank" rel="noopener">
                   Top 2% certificate ↗
@@ -65,6 +95,18 @@ export function Shelf() {
           <FolderOpen />
           Credential drawer <small>20 badges · 4 certificates</small>
         </summary>
+        <div className="filters">
+          {categories.map((c) => (
+            <button
+              key={c}
+              aria-pressed={filter === c}
+              onClick={() => choose(c)}
+            >
+              {c}
+            </button>
+          ))}
+          <small role="status">{matches.length} results</small>
+        </div>
         <label>
           <Search />
           <input

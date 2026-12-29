@@ -1,3 +1,4 @@
+import Recruiter from './recruiter';
 import Console from './console';
 import { Terminal } from 'lucide-react';
 import { SoundSwitch } from './feedback';
@@ -141,6 +142,7 @@ function Header() {
             {label}
           </a>
         ))}
+        <a href="?view=recruiter">Recruiter view</a>
         <a
           className="mobile-contact"
           href="#contact"
@@ -812,4 +814,10 @@ function FocusReturn({ active, restore }) {
   }, [active]);
   return null;
 }
-createRoot(document.getElementById('root')).render(<Portfolio />);
+createRoot(document.getElementById('root')).render(
+  new URLSearchParams(location.search).get('view') === 'recruiter' ? (
+    <Recruiter />
+  ) : (
+    <Portfolio />
+  ),
+);

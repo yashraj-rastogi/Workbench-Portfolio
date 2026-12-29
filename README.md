@@ -54,6 +54,11 @@ Before sharing a public version, review the displayed email address, availabilit
 
 ## Explore
 
+- Choose Recruiter view or open `?view=recruiter` for a shareable summary. The main portfolio remains the default.
+- At `#awards`, inspect a trophy or filter the searchable credential drawer by badges and certificates.
+- Try chai in the terminal to discover its alternate color scheme.
+- Each featured case includes a nine-second silent WebM with three captioned states captured from the local interactive example. These use sample data. Playback starts on request and pauses when collapsed.
+
 - Search for Terminal in Quick Find or visit `#terminal`. Type help, about, projects, skills, resume, contact or clear. Up and Down recall commands. Commands are local and never execute shell code.
 - The GitHub panel links to saved commits in four featured repositories. Refresh queries the public GitHub API for the latest commit by yashraj-rastogi on each default branch. A failed refresh keeps the last complete result.
 - Choose a screen in the MuneemJi or RevGuard tour to inspect it. Open the image to see the original capture.

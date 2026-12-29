@@ -4435,3 +4435,185 @@ h2 span {
   border-radius: 5px;
   padding: 5px;
 }
+@media (min-width: 761px) and (max-width: 1420px) {
+  .header .nav {
+    position: static;
+    transform: none;
+    gap: clamp(10px, 1.7vw, 26px);
+  }
+}
+@media (min-width: 761px) and (max-width: 870px) {
+  .header .right .pill {
+    display: none;
+  }
+}
+.brief {
+  width: min(90%, 960px);
+  margin: auto;
+  padding: 32px 0 72px;
+  line-height: 1.55;
+}
+.brief nav,
+.brief-title,
+.brief-links,
+.brief nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brief nav,
+.brief-title {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+}
+.brief nav a {
+  font-weight: 650;
+  font-size: 0.94rem;
+}
+.brief-title {
+  margin-top: 36px;
+}
+.brief-title img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+.brief-title h1 {
+  font: 400 clamp(2.45rem, 7.8vw, 5.5rem) / 1.16 Head;
+  text-transform: uppercase;
+  margin: 12px 0;
+}
+.brief-title h1 span,
+.brief a:not(.pill) {
+  color: var(--blue);
+}
+.brief a:hover {
+  text-decoration: underline;
+}
+.brief-title strong {
+  font-size: clamp(1rem, 3vw, 1.45rem);
+}
+.brief-links {
+  margin-top: 18px;
+  gap: 10px 24px;
+  overflow-wrap: anywhere;
+}
+.brief h2 {
+  font: 400 2rem Head;
+  text-transform: uppercase;
+  margin: 36px 0 14px;
+}
+.brief article,
+.brief section {
+  padding: 17px 0;
+  border-top: 1px solid var(--line);
+}
+.brief article {
+  display: grid;
+  grid-template-columns: 1fr 2fr auto;
+  gap: 20px;
+}
+.brief article a {
+  font-weight: 700;
+}
+.brief article div:last-child {
+  display: flex;
+  gap: 16px;
+}
+.brief small {
+  display: block;
+  margin-top: 4px;
+  font: 0.82rem/1.6 Mono;
+  color: #50525e;
+}
+.brief section p {
+  margin-top: 6px;
+}
+@media (max-width: 700px) {
+  .brief-title img {
+    display: none;
+  }
+  .brief article {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .brief nav a {
+    font-size: 0.84rem;
+  }
+  .brief nav .pill {
+    padding: 12px;
+  }
+  .brief-title .small {
+    font-size: 0.72rem;
+  }
+}
+.inspect {
+  display: grid;
+  justify-items: center;
+  font-weight: 700;
+  gap: 4px;
+  padding: 9px;
+}
+.inspect span {
+  border-bottom: 1px dashed currentColor;
+}
+.inspect[aria-expanded='true'] {
+  color: var(--blue);
+}
+.plaque {
+  max-width: 32ch;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #8881;
+  padding: 14px;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px;
+  flex-wrap: wrap;
+}
+.filters button {
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font: 600 0.87rem DM;
+  padding: 9px;
+}
+.filters button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.filters small {
+  margin-left: auto;
+}
+.phosphor[data-amber] {
+  filter: sepia(1) saturate(2.6);
+}
+.reel {
+  border-block: 1px solid #aaa7;
+  margin-top: 22px;
+  padding: 13px 0;
+}
+.reel summary {
+  cursor: pointer;
+  color: #183ed2;
+  font: 650 1rem DM;
+  list-style: none;
+  padding: 5px;
+}
+.reel video {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #141625;
+  border-radius: 10px;
+  margin: 14px 0;
+}
+.reel a {
+  color: #183ed2;
+  text-decoration: underline;
+}

@@ -39,6 +39,28 @@ export default function Showcase({ p }) {
   const slides = frames[p.id];
   return (
     <>
+      <details
+        className="reel"
+        onToggle={(e) => {
+          if (!e.currentTarget.open)
+            e.currentTarget.querySelector('video').pause();
+        }}
+      >
+        <summary>▶ Watch the demo · 9 sec</summary>
+        <video
+          controls
+          playsInline
+          preload="none"
+          width="800"
+          height="520"
+          aria-label={p.name + ' sample walkthrough'}
+          src={'assets/' + p.id + '.webm'}
+        />
+        <p>Silent walkthrough with sample data. {p.play}</p>
+        <a href={'assets/' + p.id + '.webm'} download>
+          Download clip
+        </a>
+      </details>
       {slides && (
         <section className="product-view">
           <h4>Product tour</h4>

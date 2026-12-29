@@ -334,3 +334,50 @@ test('Terminal history, project navigation and GitHub fallback', async ({
   await page.locator('.tour-buttons').getByText('Reorder').click();
   await expect(page.locator('.product-view')).toContainText('low-stock');
 });
+
+test('Recruiter view, trophy details and combined filters', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.getByText('Recruiter view', { exact: true }).click();
+  await expect(page.locator('.brief article')).toHaveCount(4);
+  await page.setViewportSize({ width: 320, height: 740 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
+  await page.getByText('Explore all credentials', { exact: false }).click();
+  await page.getByRole('button', { name: /Inspect India AI/ }).click();
+  await expect(page.locator('.plaque')).toContainText('top 2%');
+  await page.locator('.awards summary').click();
+  await page.locator('.filters').getByText('Certificates').click();
+  await expect(page.locator('.sheets a')).toHaveCount(4);
+  await page.getByLabel('Search credentials').fill('Java');
+  await expect(page.locator('.sheets a')).toHaveCount(1);
+});
+test('Secret terminal palette and four playable sample clips', async ({
+  page,
+}) => {
+  await page.goto('/#terminal');
+  const input = page.getByLabel('Terminal command');
+  for (const cmd of ['chai', 'amber', 'green']) {
+    await input.fill(cmd);
+    await input.press('Enter');
+    await expect(page.locator('.transcript')).not.toContainText(
+      'Unknown command',
+    );
+    await expect(page.locator('.phosphor[data-amber]')).toHaveCount(
+      cmd === 'amber' ? 1 : 0,
+    );
+  }
+  for (const id of ['muneemji', 'revguard', 'crisis-os', 'voiceguard']) {
+    await page.goto('/#work/' + id);
+    await page.locator('.reel summary').click();
+    const video = page.locator('video');
+    await video.evaluate((el) => el.play());
+    await expect
+      .poll(() => video.evaluate((el) => el.currentTime))
+      .toBeGreaterThan(0);
+    await page.locator('.reel summary').click();
+    await expect.poll(() => video.evaluate((el) => el.paused)).toBeTruthy();
+  }
+});
