@@ -227,3 +227,21 @@ test('Each walkthrough reflects the demo and the selected stage', async ({
   await trace.getByRole('tab', { name: 'Model' }).click();
   await expect(trace).toContainText('no model request');
 });
+
+test('Flip the photo both ways and download the existing PDF on a phone', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  const portrait = page.getByRole('button', { name: 'Flip profile card' });
+  await portrait.click();
+  await expect(portrait).toHaveAttribute('aria-pressed', 'true');
+  await expect(portrait).toContainText('7.5 / 10');
+  await portrait.press('Enter');
+  await expect(portrait).toHaveAttribute('aria-pressed', 'false');
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('link', { name: 'Download résumé PDF' }).click(),
+  ]);
+  expect(download.suggestedFilename()).toBe('Yashraj-Rastogi-Resume.pdf');
+  expect(await download.failure()).toBeNull();
+});

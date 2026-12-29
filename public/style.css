@@ -3786,3 +3786,328 @@ h2 span {
     padding: 10px;
   }
 }
+
+/* Photograph and screen-printed reverse */
+.portrait {
+  width: 100%;
+  display: block;
+  perspective: 1300px;
+  position: relative;
+  margin: 0 auto;
+}
+.portrait-turn {
+  position: relative;
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.68s cubic-bezier(0.23, 0.77, 0.19, 1);
+}
+.portrait[aria-pressed='true'] .portrait-turn {
+  transform: rotateY(180deg);
+}
+.portrait .polaroid,
+.id-back {
+  display: block;
+  grid-area: 1/1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.portrait .signature {
+  display: block;
+}
+.id-back {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  transform: rotateY(180deg) rotate(3deg);
+  background: #fffdf4;
+  color: #181820;
+  box-shadow:
+    0 18px 35px #13131430,
+    0 4px 1px #d7d1bc;
+  border-radius: 4px;
+  text-align: left;
+  overflow: hidden;
+}
+.card-strip,
+.card-foot,
+.id-lines > span,
+.flip-hint {
+  display: flex;
+  align-items: center;
+}
+.card-strip {
+  padding: 5cqw 6.5cqw;
+  gap: 3cqw;
+  background: #2344fa;
+  color: #fff;
+  font: 600 4cqw Mono;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.card-strip b {
+  margin-left: auto;
+  font: 400 7cqw Head;
+}
+.id-body {
+  display: block;
+  padding: 7cqw 6.5cqw;
+  font: 550 4.2cqw DM;
+}
+.id-body > strong {
+  display: block;
+  letter-spacing: -0.015em;
+  font: 400 10cqw/1.25 Head;
+  text-transform: uppercase;
+}
+.id-lines {
+  margin-top: 6cqw;
+  display: block;
+  border-bottom: 1px solid #d1cfc5;
+}
+.id-lines > span {
+  height: 8.3cqw;
+  border-top: 1px solid #d1cfc5;
+  font-weight: 650;
+}
+.id-lines small {
+  font: 520 3.1cqw Mono;
+  text-transform: uppercase;
+  color: #54545a;
+  width: 29%;
+}
+.card-foot {
+  margin-top: 6cqw;
+  justify-content: space-between;
+  font: 550 3.5cqw Mono;
+}
+.card-foot i {
+  width: 36%;
+  height: 8cqw;
+  background: repeating-linear-gradient(
+    to right,
+    #191919 0 2px,
+    transparent 2px 4px,
+    #191919 4px 5px,
+    transparent 5px 6px,
+    #191919 6px 10px,
+    transparent 10px 13px
+  );
+}
+.flip-hint {
+  position: absolute;
+  bottom: 1%;
+  right: -2%;
+  transform: rotate(5deg);
+  padding: 8px 13px;
+  gap: 6px;
+  font: 620 13px DM;
+  letter-spacing: -0.01em;
+  color: #191917;
+  background: #ffda61;
+  box-shadow: 0 3px 6px #1919191a;
+  transition: transform 0.2s;
+}
+.portrait:is(:hover, :focus-visible) .flip-hint {
+  transform: translateY(-6px) rotate(-4deg);
+}
+.portrait[aria-pressed='true'] .flip-hint {
+  transform: rotate(-4deg);
+  bottom: -1%;
+}
+
+/* Desktop printer */
+.contact-desk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.printer-link {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex: none;
+  color: #fff;
+  border-radius: 12px;
+}
+.printer-copy strong,
+.printer-copy small {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.printer-copy strong {
+  font-size: 1.04rem;
+}
+.printer-copy small {
+  font: 500 0.8rem Mono;
+  margin-top: 6px;
+  opacity: 0.82;
+}
+.printer {
+  display: block;
+  position: relative;
+  width: 118px;
+  height: 114px;
+  filter: drop-shadow(2px 8px 6px #07135f65);
+  transform: rotate(4deg);
+  transition: transform 0.24s;
+}
+.printer-link:is(:hover, :focus-visible) .printer {
+  transform: rotate(0) translateY(-4px);
+}
+.feed,
+.printout {
+  position: absolute;
+  left: 17%;
+  width: 66%;
+  color: #151721;
+  background: #fffefa;
+  padding: 6% 8%;
+  box-shadow:
+    inset -2px 0 #0002,
+    inset 2px 0 #fff7;
+}
+.feed {
+  top: 1%;
+  height: 48%;
+  transform: perspective(100px) rotateX(-17deg);
+  border-radius: 2px;
+}
+.feed i {
+  display: block;
+  font: 400 14px/1 Head;
+  text-align: left;
+}
+.printer b {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: #b1b1b3;
+  margin: 3px 0;
+}
+.printer b:last-of-type {
+  width: 68%;
+}
+.machine-body {
+  display: block;
+  position: absolute;
+  inset: 32% 0 24%;
+  border-radius: 7px;
+  border: 1px solid #968a74;
+  background: linear-gradient(175deg, #ebe6d8, #ccc1ad);
+  box-shadow:
+    inset 0 3px 2px #fffc,
+    inset -3px -2px 2px #98897199,
+    0 5px #9a8f7d,
+    0 7px #5b574d;
+}
+.printer-light {
+  position: absolute;
+  width: 8px;
+  height: 7px;
+  top: 14px;
+  left: 13px;
+  border-radius: 2px;
+  background: #90fc73;
+  box-shadow:
+    0 0 5px #afff53,
+    inset 1px 1px 2px #0004;
+}
+.printer-vents {
+  position: absolute;
+  top: 13px;
+  left: 25%;
+  width: 28%;
+  height: 9px;
+  background: repeating-linear-gradient(
+    90deg,
+    #706c66 0 2px,
+    #fff8 2px 3px,
+    transparent 3px 5px
+  );
+}
+.print-key {
+  position: absolute;
+  top: 15%;
+  right: 10%;
+  width: 22px;
+  height: 18px;
+  background: #2949ee;
+  border-radius: 4px;
+  box-shadow:
+    0 2px #142085,
+    inset 1px 1px #fff5;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+}
+.paper-slot {
+  position: absolute;
+  inset: auto 9% 6px;
+  height: 9px;
+  border-radius: 3px;
+  border: 2px solid #867962;
+  background: #201f1c;
+  box-shadow: 0 1px white;
+}
+.paper-exit {
+  position: absolute;
+  inset: 67% 0 -8%;
+  overflow: hidden;
+}
+.printout {
+  top: 0;
+  height: 92%;
+  background: linear-gradient(#aea99f, #fffef6 18%);
+  padding-top: 4px;
+  transform: translateY(-76%);
+  transition: transform 0.23s;
+}
+.printout i {
+  display: block;
+  font: 650 14px/1 Pen;
+  text-align: right;
+  color: #1c42f4;
+}
+.printer-link:is(:hover, :focus-visible) .printout {
+  transform: translateY(-52%);
+}
+.printer-light[data-run] {
+  animation: read-disk 0.15s steps(2) 6;
+}
+.printout[data-run] {
+  animation: print-page 0.83s steps(8) both;
+}
+@keyframes print-page {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@media (max-width: 960px) {
+  .contact-desk {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 35px;
+  }
+  .printer-link {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 480px) {
+  .printer {
+    zoom: 0.84;
+  }
+  .flip-hint {
+    font-size: 12px;
+    right: -3%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .printer-link .printout[data-run] {
+    transform: none;
+  }
+}

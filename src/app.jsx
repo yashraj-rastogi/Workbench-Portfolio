@@ -1,3 +1,4 @@
+import { ProfilePhoto, ResumePrinter } from './objects';
 import Lamp from './lamp';
 import { KeyboardLinks, KeyGuide, useSetting } from './shortcuts';
 import DesktopWindow from './window';
@@ -31,7 +32,6 @@ import {
   Copy,
   List,
   LayoutGrid,
-  MapPin,
   User,
   Search,
   CornerDownLeft,
@@ -413,25 +413,7 @@ function Bio() {
   return (
     <section className="about sheet" id="about">
       <div className="frame split">
-        <div className="profile">
-          <div className="polaroid">
-            <div className="tape" />
-            <img
-              src="assets/yashraj.jpg"
-              alt="Yashraj presenting at a lectern"
-              width="460"
-              height="460"
-              loading="lazy"
-            />
-            <div className="signature">
-              Yashraj Rastogi <span>✳</span>
-            </div>
-          </div>
-          <div className="pin">
-            <MapPin />
-            Lucknow, Uttar Pradesh
-          </div>
-        </div>
+        <ProfilePhoto />
         <div className="bio-copy">
           <h2>
             About me<span>.</span>
@@ -522,14 +504,17 @@ function Footer({ onStart }) {
             <Blink wink={copied === 'Copied!'} />
           </button>
         </div>
-        <div className="mail-row">
-          <a href={'mailto:' + contact.email} ref={email}>
-            {contact.email}
-          </a>
-          <button aria-label="Copy email" title="Copy email" onClick={copy}>
-            {copied === 'Copied!' ? <Check /> : <Copy />}
-          </button>
-          <span role="status">{copied}</span>
+        <div className="contact-desk">
+          <div className="mail-row">
+            <a href={'mailto:' + contact.email} ref={email}>
+              {contact.email}
+            </a>
+            <button aria-label="Copy email" title="Copy email" onClick={copy}>
+              {copied === 'Copied!' ? <Check /> : <Copy />}
+            </button>
+            <span role="status">{copied}</span>
+          </div>
+          <ResumePrinter />
         </div>
         <div className="last">
           <span>© 2026 Yashraj Rastogi</span>
