@@ -83,3 +83,13 @@ test('Résumé, artwork and font assets ship with the page', async () => {
     assert.ok((await readFile('public/' + file)).length);
   }
 });
+
+test('Each selected desk entry displays the matching destination', () => {
+  for (const [active, [name, , tag, url]] of extras.entries()) {
+    const html = render(Desk, { active });
+    const inspector = html.slice(html.indexOf('id="inspector"'));
+    assert.ok(inspector.includes(name) && inspector.includes(tag));
+    assert.ok(inspector.includes('href="' + url + '"'));
+    assert.equal(inspector.includes('Visit app'), name === 'Planlyyy');
+  }
+});

@@ -50,10 +50,9 @@ export function Desktop({ find, hide }) {
     </div>
   );
 }
-export function Desk() {
-  const [mode, setMode] = useState('Folders'),
-    [active, set] = useState(0);
-  const [name, desc, tag, url] = extras[active],
+export function Desk({ active = 0, set }) {
+  const [mode, setMode] = useState('Folders');
+  const [name, , tag, url] = extras[active],
     Icon = icons[active];
   return (
     <section className="second" id="desk">
@@ -139,7 +138,7 @@ export function Desk() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            {active === 4 ? (
+            {!url.startsWith('https://github.com/') ? (
               <>
                 <Globe size={17} />
                 Visit app

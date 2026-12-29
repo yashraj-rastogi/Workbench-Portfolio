@@ -47,7 +47,7 @@ const links = [
   ['awards', 'Trophy shelf and credentials', FolderOpen],
 ];
 const external = { target: '_blank', rel: 'noopener noreferrer' };
-function Blink({ logo = false }) {
+function Blink({ logo = false, monitor = false, wink = false }) {
   const box = useRef(null);
   useEffect(() => {
     if (logo || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -76,9 +76,26 @@ function Blink({ logo = false }) {
       fill="currentColor"
       aria-hidden="true"
     >
-      <g className="eyes">
-        <path d="M7 1h5v11H7zm15 0h5v11h-5z" />
-      </g>
+      {monitor && (
+        <>
+          <path
+            className="spectacles"
+            fillRule="evenodd"
+            d="M1 1h14v3h4V1h14v10h-2v2H21v-2h-2V7h-4v4h-2v2H3v-2H1zm3 3v6h8V4zm18 0v6h8V4z"
+          />
+          <path
+            className="cheer"
+            d="M3 10V6h3V3h3V0h3v3h3v3h2v4h-4V7h-3V5H9v2H7v3zm15 0V6h2V3h3V0h3v3h3v3h3v4h-4V7h-2V5h-2v2h-2v3z"
+          />
+        </>
+      )}
+      {wink ? (
+        <path d="M7 1h5v11H7zm14 5h9v4h-9z" />
+      ) : (
+        <g className="eyes">
+          <path d="M7 1h5v11H7zm15 0h5v11h-5z" />
+        </g>
+      )}
       <path d="M1 14h4v4h4v4h16v-4h4v-4h4v5h-4v4h-4v4H9v-4H5v-4H1z" />
     </svg>
   );
@@ -275,7 +292,7 @@ function Hero({ onStart }) {
               onClick={toggle}
               aria-label="Wake desktop"
             >
-              <Blink />
+              <Blink monitor />
               <span className="scan" />
               <span className="light" />
             </button>
@@ -387,7 +404,7 @@ function Diskette({ p }) {
     </div>
   );
 }
-function Work({ openProject }) {
+function Work({ openProject, active, setActive }) {
   const [mode, change] = useState('disks');
   return (
     <section className="work sheet" id="work">
@@ -445,7 +462,7 @@ function Work({ openProject }) {
             </button>
           ))}
         </div>
-        <Desk />
+        <Desk active={active} set={setActive} />
       </div>
     </section>
   );
@@ -560,7 +577,7 @@ function Footer({ onStart }) {
             title="Open quick find"
             aria-label="Open quick find"
           >
-            <Blink />
+            <Blink wink={copied === 'Copied!'} />
           </button>
         </div>
         <div className="mail-row">
@@ -663,14 +680,11 @@ function Finder({ choose, go, close }) {
                 ))}
               </Command.Group>
               <Command.Group heading="More from my desk">
-                {extras.map(([name, desc, tag, url]) => (
+                {extras.map(([name, desc, tag], i) => (
                   <Command.Item
                     key={name}
                     value={name + ' ' + desc + ' ' + tag}
-                    onSelect={() => {
-                      window.open(url, '_blank', 'noopener');
-                      close();
-                    }}
+                    onSelect={() => go('desk', i)}
                   >
                     <Globe2 />
                     <b>{name}</b>
@@ -727,6 +741,7 @@ const sharedProject = () =>
 function Portfolio() {
   const [pane, change] = useState(sharedProject);
   const [selection, select] = useState(null);
+  const [activeDesk, setDesk] = useState(0);
   const previousFocus = useRef(null),
     to = useRef(null);
   const show = (value) => {
@@ -794,7 +809,7 @@ function Portfolio() {
         </a>
         <main>
           <Hero onStart={start} />
-          <Work openProject={show} />
+          <Work openProject={show} active={activeDesk} setActive={setDesk} />
           <Bio />
           <section className="sheet lab" id="playground">
             <div className="frame">
@@ -826,7 +841,10 @@ function Portfolio() {
                 choose={show}
                 go={(id, index) => {
                   to.current = id;
-                  if (index !== undefined) select({ index });
+                  if (index !== undefined) {
+                    if (id === 'desk') setDesk(index);
+                    if (id === 'playground') select({ index });
+                  }
                   close();
                 }}
                 close={close}

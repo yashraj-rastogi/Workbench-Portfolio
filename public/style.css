@@ -3144,3 +3144,16 @@ h2 span {
     min-width: 0;
   }
 }
+
+/* The face also reacts to keyboard focus on the hero controls. */
+.screen :is(.spectacles, .cheer) {
+  display: none;
+}
+.hero:has(.resume:is(:hover, :focus-visible)) .screen .eyes,
+.hero:has(a[href='#work']:is(:hover, :focus-visible)) .screen .eyes {
+  display: none;
+}
+.hero:has(.resume:is(:hover, :focus-visible)) .screen .spectacles,
+.hero:has(a[href='#work']:is(:hover, :focus-visible)) .screen .cheer {
+  display: block;
+}
