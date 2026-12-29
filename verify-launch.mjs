@@ -1,3 +1,5 @@
+import { videos } from './src/videos.js';
+import { checkVideo } from './video-check.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { publicOrigin } from './metadata.mjs';
@@ -47,12 +49,8 @@ for (const path of ['/', '/recruiter/']) {
         html.includes('#work/' + slug + '"'),
         'Missing recruiter link for ' + slug,
       );
-      const video = await read('/assets/' + slug + '.webm');
-      assert.equal(
-        video.subarray(0, 4).toString('hex'),
-        '1a45dfa3',
-        'Invalid video for ' + slug,
-      );
+      const path = '/' + videos[slug];
+      checkVideo(path, await read(path));
     }
   }
 }

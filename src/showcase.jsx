@@ -1,3 +1,4 @@
+import { videos } from './videos';
 import { useState } from 'react';
 import { ArrowDown, Maximize2 } from 'lucide-react';
 const flows = {
@@ -37,6 +38,8 @@ const frames = {
 export default function Showcase({ p }) {
   const [index, pick] = useState(0);
   const slides = frames[p.id];
+  const clip = videos[p.id];
+  const [duration, setDuration] = useState('');
   return (
     <>
       <details
@@ -46,18 +49,26 @@ export default function Showcase({ p }) {
             e.currentTarget.querySelector('video').pause();
         }}
       >
-        <summary>▶ Watch the demo · 9 sec</summary>
+        <summary>▶ Watch the demo{duration}</summary>
         <video
           controls
           playsInline
           preload="none"
-          width="800"
-          height="520"
+          onLoadedMetadata={({ currentTarget }) => {
+            const seconds = Math.round(currentTarget.duration);
+            if (Number.isFinite(seconds))
+              setDuration(
+                ' · ' +
+                  Math.floor(seconds / 60) +
+                  ':' +
+                  String(seconds % 60).padStart(2, '0'),
+              );
+          }}
           aria-label={p.name + ' sample walkthrough'}
-          src={'assets/' + p.id + '.webm'}
+          src={clip}
         />
-        <p>Silent walkthrough with sample data. {p.play}</p>
-        <a href={'assets/' + p.id + '.webm'} download>
+        <p>Try it yourself above. {p.play}</p>
+        <a href={clip} download>
           Download clip
         </a>
       </details>

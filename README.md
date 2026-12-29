@@ -57,7 +57,7 @@ Before sharing a public version, review the displayed email address, availabilit
 - Choose Recruiter view or open `?view=recruiter` for a shareable summary. The main portfolio remains the default.
 - At `#awards`, inspect a trophy or filter the searchable credential drawer by badges and certificates.
 - Try chai in the terminal to discover its alternate color scheme.
-- Each featured case includes a nine-second silent WebM with three captioned states captured from the local interactive example. These use sample data. Playback starts on request and pauses when collapsed.
+- Featured cases use MP4 or WebM videos. Keep the actual container extension and set the corresponding path in `src/videos.js`. Playback starts on request and pauses when collapsed.
 
 - Search for Terminal in Quick Find or visit `#terminal`. Type help, about, projects, skills, resume, contact or clear. Up and Down recall commands. Commands are local and never execute shell code.
 - The GitHub panel links to saved commits in four featured repositories. Refresh queries the public GitHub API for the latest commit by yashraj-rastogi on each default branch. A failed refresh keeps the last complete result.
@@ -94,7 +94,7 @@ The default build is a private, noindex preview. Set `SITE_URL` to the public HT
 
 - Contact opens the visitor’s email app by default. For direct delivery deploy `api/contact.js` on Vercel, set `CONTACT_ENABLED=true`, `CONTACT_FROM` to a verified Resend sender and `RESEND_API_KEY` as a server secret. Set a request limit for POST /api/contact in the hosting firewall before enabling public traffic. The recipient is fixed in the function. A 202 means accepted by the provider. Mailbox delivery still needs checking.
 - Analytics is off by default. To enable Vercel Web Analytics, enable it in the production project and set `ANALYTICS_PATH` to the same-origin script path provided by that project. The script is omitted on builds without a public origin and skipped for Do Not Track or Global Privacy Control. No contact fields are passed to analytics.
-- On the homepage, the keyboard physics bundle loads near Playground. Quick Find and case windows load on demand. The four sample videos are in `public/assets/`. Keep their filenames and update the displayed duration and captions when replacing them.
+- On the homepage, the keyboard physics bundle loads near Playground. Quick Find and case windows load on demand. The four sample videos are in `public/assets/`. The player reads duration from the video metadata.
 
 ## Launch checks
 
