@@ -19,3 +19,9 @@ test('Mislabeled MP4s and broken media fail with actionable errors', async () =>
     /Invalid video/,
   );
 });
+
+test('Crisis OS ships its full MP4 and WebP cover', async () => {
+  assert.equal(videos['crisis-os'], 'assets/crisis-os.mp4');
+  const cover = await readFile('public/assets/crisis-os.webp');
+  assert.equal(cover.toString('ascii', 8, 12), 'WEBP');
+});

@@ -119,7 +119,7 @@ export const projects = [
     evidence:
       'Guests can reply from a phone. Staff report conditions, managers review the board, responders receive a handoff and admins manage the property.',
     stack: ['React', 'TypeScript', 'Firebase', 'Gemini'],
-    live: 'https://crisis-os.web.app/',
+    live: 'https://crisis-os-eight.vercel.app/',
     liveLabel: 'Open app',
     repo: 'Crisis-OS',
     source: '#core-workflow',

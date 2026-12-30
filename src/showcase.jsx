@@ -66,6 +66,7 @@ export default function Showcase({ p }) {
           }}
           aria-label={p.name + ' sample walkthrough'}
           src={clip}
+          poster={p.id === 'crisis-os' ? 'assets/crisis-os.webp' : undefined}
         />
         <p>Try it yourself above. {p.play}</p>
         <a href={clip} download>

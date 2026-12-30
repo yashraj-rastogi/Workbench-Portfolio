@@ -429,3 +429,32 @@ test('Recruiter landing page works without JavaScript', async ({
     await page.close();
   }
 });
+
+test('Crisis OS uses the new app and full hotel drill walkthrough', async ({
+  page,
+}) => {
+  await page.goto('/#work/crisis-os');
+  const url = 'https://crisis-os-eight.vercel.app/';
+  await expect(page.locator('.code-links a').first()).toHaveAttribute(
+    'href',
+    url,
+  );
+  await page.locator('.reel summary').click();
+  const video = page.locator('.reel video');
+  await expect(video).toHaveAttribute('poster', 'assets/crisis-os.webp');
+  await video.evaluate((v) => v.play());
+  await expect
+    .poll(() => video.evaluate((v) => Math.round(v.duration)))
+    .toBe(60);
+  await expect(page.locator('.reel a')).toHaveAttribute(
+    'href',
+    'assets/crisis-os.mp4',
+  );
+  await page.goto('/recruiter/');
+  await expect(
+    page
+      .locator('article')
+      .filter({ hasText: 'Crisis OS' })
+      .getByText('Demo ↗'),
+  ).toHaveAttribute('href', url);
+});
